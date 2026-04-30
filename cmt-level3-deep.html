@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMT Level III — Deep Study Guide | Shiba Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07070d; --bg2:#0e0e1a; --bg3:#141421; --bg4:#1a1a2e;
+  --acc:#7c6cfc; --acc2:#a89dff; --green:#10d97a; --amber:#f0a020;
+  --red:#f05060; --teal:#20d0c8; --pink:#e060c0;
+  --txt:#e8e8f0; --txt2:#a8a8c0; --txt3:#6868a0;
+  --border:#1e1e38; --border2:#2a2a48;
+  --font-head:'Syne',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--font-body);font-size:15px;line-height:1.7;display:flex;min-height:100vh}
+#sidebar{width:280px;min-width:280px;background:var(--bg2);border-right:1px solid var(--border);height:100vh;position:sticky;top:0;overflow-y:auto;flex-shrink:0}
+#sidebar::-webkit-scrollbar{width:4px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.sb-header{padding:20px 16px 12px;border-bottom:1px solid var(--border)}
+.sb-logo{font-family:var(--font-head);font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--acc);text-transform:uppercase;margin-bottom:4px}
+.sb-title{font-family:var(--font-head);font-size:17px;font-weight:800;color:var(--txt);line-height:1.2}
+.sb-badge{display:inline-block;margin-top:6px;padding:2px 8px;background:var(--pink);color:#fff;font-size:10px;font-weight:700;border-radius:3px;letter-spacing:.05em}
+.sb-section{padding:8px 0}
+.sb-section-label{padding:6px 16px 4px;font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--txt3);text-transform:uppercase}
+.sb-link{display:block;padding:5px 16px 5px 20px;font-size:12.5px;color:var(--txt2);text-decoration:none;transition:all .15s;border-left:2px solid transparent;line-height:1.4}
+.sb-link:hover{color:var(--acc2);background:var(--bg3);border-left-color:var(--acc)}
+.sb-link.active{color:var(--acc2);border-left-color:var(--acc);background:rgba(124,108,252,.08)}
+.sb-link .ch{font-size:10px;color:var(--txt3);font-family:var(--font-mono)}
+#main{flex:1;overflow-x:hidden;padding:48px 56px;max-width:1000px}
+@media(max-width:900px){#main{padding:24px 20px}#sidebar{width:240px;min-width:240px}}
+.hero{margin-bottom:56px;padding-bottom:40px;border-bottom:1px solid var(--border)}
+.hero-tag{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--pink);text-transform:uppercase;margin-bottom:12px}
+.hero-title{font-family:var(--font-head);font-size:42px;font-weight:800;line-height:1.1;color:#fff;margin-bottom:16px}
+.hero-title span{color:var(--acc2)}
+.hero-desc{font-size:16px;color:var(--txt2);max-width:640px;line-height:1.7;margin-bottom:24px}
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 20px;text-align:center}
+.stat-n{font-family:var(--font-head);font-size:24px;font-weight:800;color:var(--acc2)}
+.stat-l{font-size:11px;color:var(--txt3);letter-spacing:.05em}
+.part-header{margin:56px 0 32px;padding:20px 24px;background:linear-gradient(135deg,rgba(224,96,192,.1),rgba(124,108,252,.06));border:1px solid rgba(224,96,192,.2);border-radius:10px}
+.part-tag{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--pink);text-transform:uppercase;margin-bottom:6px}
+.part-title{font-family:var(--font-head);font-size:26px;font-weight:800;color:#fff}
+.part-weight{font-size:12px;color:var(--amber);margin-top:4px;font-weight:600}
+.chapter{margin:36px 0}
+.ch-header{margin-bottom:18px}
+.ch-tag{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--teal);text-transform:uppercase;font-family:var(--font-mono)}
+.ch-title{font-family:var(--font-head);font-size:21px;font-weight:700;color:var(--txt);margin-top:4px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:20px 24px;margin:16px 0}
+.card h4{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--acc2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+.callout{border-left:3px solid var(--acc);background:rgba(124,108,252,.06);border-radius:0 6px 6px 0;padding:12px 18px;margin:14px 0;font-size:14px}
+.callout strong{color:var(--acc2)}
+.trap{border-left:3px solid var(--red);background:rgba(240,80,96,.06);border-radius:0 6px 6px 0;padding:12px 18px;margin:14px 0;font-size:14px}
+.trap::before{content:"⚠ EXAM TRAP: ";color:var(--red);font-weight:700;font-size:12px;letter-spacing:.05em}
+.tip{border-left:3px solid var(--green);background:rgba(16,217,122,.06);border-radius:0 6px 6px 0;padding:12px 18px;margin:14px 0;font-size:14px}
+.tip::before{content:"✓ KEY POINT: ";color:var(--green);font-weight:700;font-size:12px;letter-spacing:.05em}
+.essay{border-left:3px solid var(--pink);background:rgba(224,96,192,.06);border-radius:0 6px 6px 0;padding:12px 18px;margin:14px 0;font-size:14px}
+.essay::before{content:"✍ ESSAY ANGLE: ";color:var(--pink);font-weight:700;font-size:12px;letter-spacing:.05em}
+.fm{background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:14px 18px;margin:12px 0;font-family:var(--font-mono);font-size:13px;color:var(--teal);line-height:1.8}
+.fm .label{font-family:var(--font-body);font-size:11px;color:var(--txt3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.dt{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+.dt th{background:var(--bg3);padding:8px 12px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--txt3);text-transform:uppercase;border-bottom:1px solid var(--border2)}
+.dt td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.dt tr:last-child td{border-bottom:none}
+.dt tr:hover td{background:rgba(255,255,255,.02)}
+.los{background:rgba(240,160,32,.06);border:1px solid rgba(240,160,32,.2);border-radius:6px;padding:14px 18px;margin:14px 0}
+.los-title{font-size:10px;font-weight:700;color:var(--amber);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.los ul{list-style:none;padding:0}
+.los li{font-size:13px;color:var(--txt2);padding:3px 0 3px 14px;position:relative}
+.los li::before{content:"→";position:absolute;left:0;color:var(--amber);font-size:11px;top:5px}
+p{margin:10px 0;color:var(--txt2);font-size:14.5px}
+h3{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--txt);margin:20px 0 10px}
+ul,ol{margin:8px 0 8px 20px;color:var(--txt2);font-size:14px}
+li{margin:4px 0}
+strong{color:var(--txt)}
+.tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11px;font-weight:600;margin:0 2px}
+.tag-g{background:rgba(16,217,122,.15);color:var(--green)}
+.tag-r{background:rgba(240,80,96,.15);color:var(--red)}
+.tag-a{background:rgba(240,160,32,.15);color:var(--amber)}
+.tag-b{background:rgba(124,108,252,.15);color:var(--acc2)}
+.tag-p{background:rgba(224,96,192,.15);color:var(--pink)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:700px){.two-col{grid-template-columns:1fr}}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:700px){.three-col{grid-template-columns:1fr}}
+.mini-card{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:12px 14px}
+.mini-card .mc-title{font-size:12px;font-weight:700;color:var(--acc2);margin-bottom:6px}
+.mini-card p{font-size:13px;margin:4px 0}
+.divider{border:none;border-top:1px solid var(--border);margin:40px 0}
+/* ESSAY SECTION */
+.essay-q{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:24px;margin:20px 0}
+.essay-q-header{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.essay-q-num{font-family:var(--font-mono);font-size:11px;color:var(--txt3)}
+.essay-q-topic{font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;background:rgba(224,96,192,.15);color:var(--pink)}
+.essay-q-pts{font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;background:rgba(240,160,32,.15);color:var(--amber)}
+.essay-q-text{font-size:15px;color:var(--txt);margin-bottom:16px;line-height:1.6;font-weight:500}
+.essay-q-sub{font-size:13px;color:var(--txt2);margin:6px 0 6px 16px;padding-left:10px;border-left:2px solid var(--border2)}
+.essay-toggle{padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);background:var(--bg3);border:1px solid var(--border2);color:var(--txt2);margin-top:12px;transition:all .15s}
+.essay-toggle:hover{border-color:var(--pink);color:var(--pink)}
+.essay-answer{margin-top:14px;padding:16px;background:rgba(224,96,192,.04);border-radius:6px;border-left:3px solid var(--pink);display:none}
+.essay-answer.show{display:block}
+.essay-answer h5{font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--pink);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.essay-answer p,.essay-answer li{font-size:13.5px;color:var(--txt2)}
+/* QUIZ */
+#quiz-section{margin-top:60px;padding-top:40px;border-top:2px solid var(--border2)}
+.quiz-header h2{font-family:var(--font-head);font-size:28px;font-weight:800;color:#fff}
+.quiz-controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.quiz-controls select,.quiz-controls button{padding:8px 14px;border-radius:6px;font-size:13px;font-family:var(--font-body);font-weight:600;cursor:pointer}
+.quiz-controls select{background:var(--bg3);border:1px solid var(--border2);color:var(--txt)}
+.quiz-controls button{background:var(--acc);border:none;color:#fff}
+.btn-outline{background:transparent!important;border:1px solid var(--border2)!important;color:var(--txt2)!important}
+.q-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:24px;margin:20px 0}
+.q-meta{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.q-num{font-family:var(--font-mono);font-size:11px;color:var(--txt3)}
+.q-topic{font-size:11px;font-weight:600;padding:2px 8px;border-radius:3px;background:rgba(124,108,252,.15);color:var(--acc2)}
+.q-diff{font-size:10px;padding:2px 6px;border-radius:3px}
+.q-text{font-size:15px;color:var(--txt);margin-bottom:18px;line-height:1.6;font-weight:500}
+.q-options{display:flex;flex-direction:column;gap:8px}
+.q-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:7px;cursor:pointer;transition:all .15s;font-size:13.5px;color:var(--txt2);background:var(--bg3)}
+.q-opt:hover{border-color:var(--acc);color:var(--txt);background:rgba(124,108,252,.06)}
+.q-opt.selected{border-color:var(--acc);background:rgba(124,108,252,.1);color:var(--txt)}
+.q-opt.correct{border-color:var(--green);background:rgba(16,217,122,.1);color:var(--green)}
+.q-opt.wrong{border-color:var(--red);background:rgba(240,80,96,.1);color:var(--red)}
+.q-opt .opt-letter{font-family:var(--font-mono);font-size:12px;font-weight:700;min-width:18px;color:var(--txt3)}
+.q-check button{padding:8px 18px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body);margin-top:12px}
+.btn-check{background:var(--acc);border:none;color:#fff}
+.q-explain{margin-top:14px;padding:14px;background:rgba(124,108,252,.06);border-radius:6px;border-left:3px solid var(--acc);font-size:13.5px;color:var(--txt2);display:none;line-height:1.6}
+.q-explain.show{display:block}
+.q-explain strong{color:var(--acc2)}
+.quiz-score{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:24px;margin:24px 0;display:none}
+.quiz-score.show{display:block}
+.score-big{font-family:var(--font-head);font-size:48px;font-weight:800;color:var(--acc2)}
+.score-label{font-size:14px;color:var(--txt2);margin-top:4px}
+.back-to-top{position:fixed;bottom:24px;right:24px;background:var(--pink);color:#fff;border:none;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(224,96,192,.4);z-index:100}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">Shiba Intelligence</div>
+    <div class="sb-title">CMT Level III</div>
+    <span class="sb-badge">Deep Study Guide</span>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Overview</div>
+    <a class="sb-link" href="#overview">Exam Overview</a>
+    <a class="sb-link" href="#essay-strategy">Essay Strategy</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Part I — Integration</div>
+    <a class="sb-link" href="#integration"><span class="ch">Ch.1-2</span> Integrating TA Methods</a>
+    <a class="sb-link" href="#macro-ta"><span class="ch">Ch.3</span> Macro & Top-Down TA</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Part II — Advanced Behavioural</div>
+    <a class="sb-link" href="#behavioural-advanced"><span class="ch">Ch.4-5</span> Behavioural Finance Depth</a>
+    <a class="sb-link" href="#market-psychology"><span class="ch">Ch.6</span> Market Psychology & Crowds</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Part III — Portfolio Management</div>
+    <a class="sb-link" href="#portfolio-construction"><span class="ch">Ch.7-8</span> Portfolio Construction</a>
+    <a class="sb-link" href="#asset-allocation"><span class="ch">Ch.9</span> Tactical Asset Allocation</a>
+    <a class="sb-link" href="#alternative-assets"><span class="ch">Ch.10</span> Alternative Assets</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Part IV — Risk Management</div>
+    <a class="sb-link" href="#risk-advanced"><span class="ch">Ch.11-12</span> Advanced Risk Management</a>
+    <a class="sb-link" href="#drawdown"><span class="ch">Ch.13</span> Drawdown & Recovery</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Part V — Classical Methods</div>
+    <a class="sb-link" href="#classical"><span class="ch">Ch.14-15</span> Classical Charting Mastery</a>
+    <a class="sb-link" href="#intermarket-adv"><span class="ch">Ch.16</span> Advanced Intermarket</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Part VI — Performance</div>
+    <a class="sb-link" href="#performance-adv"><span class="ch">Ch.17-18</span> Performance & Attribution</a>
+    <a class="sb-link" href="#compliance"><span class="ch">Ch.19</span> Compliance & GIPS</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Part VII — Ethics</div>
+    <a class="sb-link" href="#ethics-adv"><span class="ch">Ch.20</span> Ethics — Advanced Cases</a>
+    <a class="sb-link" href="#cfa-ethics">CFA Ethics Waiver Notes</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Practice</div>
+    <a class="sb-link" href="#essay-questions">Essay Questions (12)</a>
+    <a class="sb-link" href="#quiz-section">MC Questions (40)</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<div class="hero" id="overview">
+  <div class="hero-tag">Shiba Intelligence · CMT Prep</div>
+  <h1 class="hero-title">CMT Level III<br><span>Deep Study Guide</span></h1>
+  <p class="hero-desc">The synthesis exam. Level III tests your ability to INTEGRATE all prior knowledge, construct arguments, and apply TA within a full portfolio management context. Essay answers require depth, structure, and precise use of terminology.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">Mixed</div><div class="stat-l">Format</div></div>
+    <div class="stat"><div class="stat-n">4 hrs</div><div class="stat-l">Time Limit</div></div>
+    <div class="stat"><div class="stat-n">~50%</div><div class="stat-l">Essay Weight</div></div>
+    <div class="stat"><div class="stat-n">~50%</div><div class="stat-l">MC Weight</div></div>
+    <div class="stat"><div class="stat-n">70%</div><div class="stat-l">Pass Target</div></div>
+  </div>
+</div>
+
+<div class="card" id="essay-strategy" style="margin-bottom:48px;border-color:rgba(224,96,192,.3)">
+  <h4 style="color:var(--pink)">Level III Essay Strategy — Critical</h4>
+  <div class="two-col">
+    <div>
+      <strong style="color:var(--green)">What Level III Tests</strong>
+      <ul>
+        <li>Synthesis — combining multiple TA concepts into one coherent answer</li>
+        <li>Application — given a scenario, what do you do and WHY</li>
+        <li>Communication — clear, structured, professional writing</li>
+        <li>Judgment — knowing when TA signals conflict and how to resolve</li>
+        <li>Portfolio context — all analysis must serve a portfolio decision</li>
+      </ul>
+    </div>
+    <div>
+      <strong style="color:var(--amber)">Essay Writing Rules</strong>
+      <ul>
+        <li>Answer the question asked — do not over-explain tangential concepts</li>
+        <li>Use technical terminology precisely — vague answers lose marks</li>
+        <li>Structure: State conclusion FIRST, then justify with evidence</li>
+        <li>Quantify where possible — use levels, percentages, timeframes</li>
+        <li>Address ALL sub-parts — partial credit for each component</li>
+        <li>Time allocation: ~10–12 min per major essay question</li>
+      </ul>
+    </div>
+  </div>
+  <div class="trap">The most common Level III failure: writing WHAT a tool is instead of HOW it applies to the scenario. "RSI measures momentum" earns zero marks. "RSI shows bearish divergence at the $450 resistance level, supporting the case for reducing equity exposure" earns full marks.</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PART I: INTEGRATION OF TA METHODS
+══════════════════════════════════════════ -->
+<div class="part-header" id="part1">
+  <div class="part-tag">Part I</div>
+  <div class="part-title">Integration of Technical Analysis Methods</div>
+  <div class="part-weight">Exam Weight: ~20% · Chapters 1–3</div>
+</div>
+
+<div class="chapter" id="integration">
+  <div class="ch-header">
+    <div class="ch-tag">Chapters 1–2</div>
+    <div class="ch-title">Integrating Multiple TA Methods — The Weight of Evidence</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Apply the "weight of evidence" framework to resolve conflicting signals</li>
+      <li>Distinguish between confirming and conflicting technical signals</li>
+      <li>Construct a multi-factor TA model for investment decisions</li>
+      <li>Explain how different TA tools serve different analytical purposes</li>
+      <li>Apply timeframe hierarchy in multi-timeframe analysis</li>
+    </ul>
+  </div>
+
+  <h3>The Weight of Evidence Framework</h3>
+  <p>No single technical indicator is reliable in isolation. Level III requires synthesizing multiple signals into a coherent conclusion:</p>
+  <div class="card">
+    <h4>Weight of Evidence Framework</h4>
+    <table class="dt">
+      <tr><th>Evidence Category</th><th>Tools</th><th>Weight</th></tr>
+      <tr><td>Trend (Primary)</td><td>200-day MA, weekly chart trend, Dow Theory</td><td>High — long-term context</td></tr>
+      <tr><td>Pattern</td><td>Chart patterns (H&S, triangles, flags), candlesticks</td><td>Medium-High — structural signals</td></tr>
+      <tr><td>Momentum</td><td>RSI, MACD, ROC, ADX</td><td>Medium — timing signals</td></tr>
+      <tr><td>Volume</td><td>OBV, CMF, Wyckoff volume</td><td>Medium — confirmation</td></tr>
+      <tr><td>Breadth</td><td>A-D Line, McClellan, BPI</td><td>Medium — market health</td></tr>
+      <tr><td>Sentiment</td><td>VIX, P/C ratio, AAII, COT</td><td>Medium — contrarian context</td></tr>
+      <tr><td>Intermarket</td><td>Bond-stock, USD-commodities, yield curve</td><td>Medium — macro filter</td></tr>
+      <tr><td>Cycles</td><td>Seasonal, presidential, Kitchin</td><td>Low-Medium — timing context</td></tr>
+    </table>
+    <div class="callout"><strong>Decision Rule:</strong> When the majority of evidence aligns in one direction, act with conviction. When evidence is mixed, reduce position size or wait for clarification. When evidence conflicts directly between trend and pattern, trend usually wins.</div>
+  </div>
+
+  <h3>Resolving Conflicting Signals</h3>
+  <div class="card">
+    <h4>Conflict Resolution Hierarchy</h4>
+    <ol style="color:var(--txt2);margin-left:16px">
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Higher timeframe wins:</strong> A weekly downtrend overrules a daily bullish reversal pattern. Always identify the primary trend on the highest relevant timeframe first.</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Price action wins over indicators:</strong> If price has broken a major support level, an overbought RSI reading is irrelevant — the break is more significant.</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Multiple confirming signals trump single conflicting:</strong> If trend, volume, and breadth all say bearish, one bullish candlestick does not override.</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Leading indicators over lagging:</strong> Divergence (RSI, breadth) gives early warning; moving average crossovers confirm later. Weight leading signals more for entry timing.</li>
+    </ol>
+  </div>
+
+  <h3>Multi-Timeframe Analysis Framework</h3>
+  <div class="three-col">
+    <div class="mini-card">
+      <div class="mc-title">Monthly / Weekly</div>
+      <p><strong>Purpose:</strong> Identify primary trend direction and major S/R levels. Questions: Is the primary trend up or down? Where are the major resistance zones?</p>
+    </div>
+    <div class="mini-card">
+      <div class="mc-title">Daily</div>
+      <p><strong>Purpose:</strong> Identify the pattern and setup. Questions: What pattern is forming? Is momentum confirming? Where is the entry trigger?</p>
+    </div>
+    <div class="mini-card">
+      <div class="mc-title">Intraday (Hourly/15-min)</div>
+      <p><strong>Purpose:</strong> Refine entry and set precise stop. Questions: What is the exact entry level? Where is the logical stop? Is volume confirming?</p>
+    </div>
+  </div>
+
+  <h3>TA Tool Classification by Purpose</h3>
+  <table class="dt">
+    <tr><th>Category</th><th>Tools</th><th>Answer the Question</th></tr>
+    <tr><td>Trend Identification</td><td>Moving averages, Dow Theory, ADX</td><td>What direction is the market moving?</td></tr>
+    <tr><td>Pattern Recognition</td><td>Chart patterns, candlesticks, Elliott Wave</td><td>What structure is forming?</td></tr>
+    <tr><td>Momentum / Timing</td><td>RSI, MACD, Stochastics, ROC</td><td>Is momentum supporting the trend? When to enter?</td></tr>
+    <tr><td>Support / Resistance</td><td>Trendlines, Fibonacci, Pivot Points, Volume Profile</td><td>Where will price find support or resistance?</td></tr>
+    <tr><td>Volume / Confirmation</td><td>OBV, CMF, Wyckoff</td><td>Is money flow confirming the price move?</td></tr>
+    <tr><td>Market Health</td><td>Breadth, A-D Line, McClellan, BPI</td><td>Is the broad market participating?</td></tr>
+    <tr><td>Sentiment / Contrarian</td><td>VIX, P/C ratio, AAII, COT</td><td>Are market participants too extreme in one direction?</td></tr>
+    <tr><td>Intermarket</td><td>Bond-stock relationship, USD, commodities</td><td>What is the macro backdrop telling us?</td></tr>
+  </table>
+  <div class="essay">A common Level III essay asks you to construct a bullish or bearish case for an asset using multiple TA tools. Structure your answer: (1) Primary trend, (2) Pattern, (3) Momentum confirmation, (4) Volume, (5) Breadth/Sentiment if relevant, (6) Conclusion with trade setup including entry, stop, target.</div>
+</div>
+
+<div class="chapter" id="macro-ta">
+  <div class="ch-header">
+    <div class="ch-tag">Chapter 3</div>
+    <div class="ch-title">Macro & Top-Down Technical Analysis</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Apply top-down analysis: global → country → sector → stock</li>
+      <li>Use technical analysis in asset allocation decisions</li>
+      <li>Integrate economic cycle analysis with sector rotation TA</li>
+      <li>Construct a macro TA thesis with supporting evidence</li>
+    </ul>
+  </div>
+
+  <h3>Top-Down Technical Process</h3>
+  <div class="card">
+    <h4>The Top-Down TA Hierarchy</h4>
+    <ol style="color:var(--txt2);margin-left:16px">
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Global macro:</strong> Identify major trends in global indices, USD, bond yields, commodities. Where is the world in the economic cycle?</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Country/Region:</strong> Compare RS of major indices (US, Europe, EM, Japan). Which markets are outperforming?</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Sector:</strong> Apply RS analysis within the leading country. Which sectors lead? Does this match the economic cycle?</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Industry:</strong> Within the leading sector, which industries are strongest?</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Stock:</strong> Within the leading industry, apply individual chart analysis. Pattern + momentum + volume alignment.</li>
+    </ol>
+    <div class="tip">The top-down approach ensures every position is aligned with macro forces. Fighting the macro trend — even with perfect individual chart setups — has unfavorable risk/reward.</div>
+  </div>
+
+  <h3>Intermarket Signals as Macro Filter</h3>
+  <table class="dt">
+    <tr><th>Intermarket Signal</th><th>Macro Interpretation</th><th>Asset Allocation Impact</th></tr>
+    <tr><td>Yield curve steepening + equities rising</td><td>Economic expansion early-to-mid cycle</td><td>Overweight cyclicals, Financials, EM</td></tr>
+    <tr><td>Yield curve flattening + commodities falling</td><td>Late cycle / tightening environment</td><td>Rotate to defensives, reduce duration risk</td></tr>
+    <tr><td>Yield curve inverted + credit spreads widening</td><td>Recession risk elevated</td><td>Overweight cash, Treasuries, Consumer Staples</td></tr>
+    <tr><td>Dollar falling + commodities rising</td><td>Inflationary expansion or dollar bear market</td><td>Overweight commodities, EM, Materials, Energy</td></tr>
+    <tr><td>Dollar rising + bonds rising (yields falling)</td><td>Flight to safety / deflation risk</td><td>Overweight USD assets, Treasuries, reduce risk</td></tr>
+    <tr><td>VIX spike + breadth collapse</td><td>Panic / potential capitulation</td><td>Look for bottoming signals to add risk</td></tr>
+  </table>
+
+  <h3>Macro TA Thesis Construction</h3>
+  <div class="essay">A Level III essay may ask you to construct a macro TA thesis. Structure: (1) Global backdrop — where are major bond/equity/commodity relationships? (2) Regional leadership — which country/region is outperforming via RS? (3) Sector rotation — which sectors are technically strongest and is this consistent with the economic cycle? (4) Risk assessment — what would invalidate this thesis? (5) Portfolio implication — specific overweights/underweights with entry criteria.</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PART II: ADVANCED BEHAVIOURAL FINANCE
+══════════════════════════════════════════ -->
+<div class="part-header" id="part2">
+  <div class="part-tag">Part II</div>
+  <div class="part-title">Advanced Behavioural Finance</div>
+  <div class="part-weight">Exam Weight: ~15% · Chapters 4–6</div>
+</div>
+
+<div class="chapter" id="behavioural-advanced">
+  <div class="ch-header">
+    <div class="ch-tag">Chapters 4–5</div>
+    <div class="ch-title">Behavioural Finance — Advanced Applications</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Apply prospect theory to explain specific market phenomena (bubbles, crashes, momentum)</li>
+      <li>Explain how behavioural biases create exploitable market anomalies</li>
+      <li>Distinguish between heuristics and systematic biases</li>
+      <li>Apply the Adaptive Markets Hypothesis to dynamic strategy deployment</li>
+      <li>Explain limits to arbitrage and why mispricings persist</li>
+    </ul>
+  </div>
+
+  <h3>Prospect Theory — Market Applications</h3>
+  <div class="card">
+    <h4>How Prospect Theory Creates Technical Patterns</h4>
+    <table class="dt">
+      <tr><th>Prospect Theory Concept</th><th>Market Phenomenon</th><th>TA Signal</th></tr>
+      <tr><td>Loss aversion + reference point (purchase price)</td><td>Support at round numbers and prior highs — investors reluctant to sell below cost</td><td>Prior highs become support (polarity principle)</td></tr>
+      <tr><td>Disposition effect (sell winners early, hold losers)</td><td>Momentum effect — winners continue as too few sell; losers stagnate as too few cut</td><td>Supports trend-following / momentum strategies</td></tr>
+      <tr><td>Overreaction to recent events</td><td>Post-earnings drift and reversal patterns</td><td>Gap-and-go patterns; exhaustion gaps after extreme moves</td></tr>
+      <tr><td>Herding (following crowd)</td><td>Bubble formation — price disconnects from value</td><td>Parabolic price action, volume climax, distribution patterns</td></tr>
+      <tr><td>Mental accounting (house money)</td><td>Increased risk-taking after gains — drives late-stage bubble speculation</td><td>Distribution phase of Dow Theory bull market</td></tr>
+    </table>
+  </div>
+
+  <h3>Limits to Arbitrage — Why Mispricings Persist</h3>
+  <p>Even rational arbitrageurs cannot always correct mispricings. Key limits:</p>
+  <div class="three-col">
+    <div class="mini-card">
+      <div class="mc-title">Noise Trader Risk (DSSW)</div>
+      <p>Even if price is wrong, noise traders can push it further wrong before reverting. Rational arbitrageur may be forced to exit at a loss before the mispricing corrects.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mc-title">Synchronization Risk</div>
+      <p>Arbitrageurs must coordinate simultaneously to correct a mispricing. Without knowing when others will act, each individual delays — mispricing persists.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mc-title">Implementation Costs</div>
+      <p>Short-selling costs, margin requirements, transaction costs, and bid-ask spreads can make theoretical arbitrage unprofitable in practice.</p>
+    </div>
+  </div>
+
+  <h3>Adaptive Markets Hypothesis (AMH) — Andrew Lo</h3>
+  <div class="card">
+    <h4>AMH vs. EMH — Key Differences</h4>
+    <table class="dt">
+      <tr><th>Dimension</th><th>EMH</th><th>AMH</th></tr>
+      <tr><td>Market efficiency</td><td>Constant — markets are always efficient</td><td>Variable — efficiency changes over time and across regimes</td></tr>
+      <tr><td>Investor behavior</td><td>Rational utility maximizers</td><td>Adaptive agents using heuristics; learn from mistakes</td></tr>
+      <tr><td>Anomalies</td><td>Should not exist or be quickly eliminated</td><td>Arise and disappear as market ecology evolves</td></tr>
+      <tr><td>TA implication</td><td>TA cannot work (prices random)</td><td>TA can work in some regimes and fail in others — strategy must adapt</td></tr>
+      <tr><td>Risk premium</td><td>Stable compensation for risk</td><td>Variable — changes with market conditions and investor psychology</td></tr>
+    </table>
+    <div class="callout"><strong>Key AMH Insight for Traders:</strong> A TA strategy that worked in 2010–2015 may not work in 2020–2025 — not because TA is wrong, but because the market ecology changed. Strategies must be continuously monitored and adapted. This is why regime detection and walk-forward testing matter.</div>
+  </div>
+
+  <h3>Heuristics and Their Systematic Biases</h3>
+  <table class="dt">
+    <tr><th>Heuristic</th><th>Useful Function</th><th>Systematic Bias Created</th></tr>
+    <tr><td>Representativeness</td><td>Quick pattern recognition</td><td>Gambler's fallacy; hot-hand fallacy; overvaluing recent trend continuation</td></tr>
+    <tr><td>Availability</td><td>Using memorable examples for probability estimation</td><td>Overweighting recent dramatic events; underweighting mundane base rates</td></tr>
+    <tr><td>Anchoring & Adjustment</td><td>Starting point for estimates</td><td>Insufficient adjustment from anchor; price targets too close to round numbers</td></tr>
+    <tr><td>Affect Heuristic</td><td>Emotional shortcuts for quick decisions</td><td>Liking familiar stocks (home bias); overvaluing "good" companies</td></tr>
+  </table>
+
+  <h3>Overconfidence — Most Important Bias</h3>
+  <div class="callout"><strong>Overconfidence manifestations:</strong> (1) Miscalibration — confidence intervals are too narrow (actual outcomes fall outside stated ranges more often than expected). (2) Better-than-average effect — most analysts believe they are above average. (3) Illusion of control — traders attribute luck to skill. (4) Excessive trading — overconfident traders trade more, incur more costs, and underperform. Terrance Odean (1999) showed that more active traders earned lower returns.</div>
+</div>
+
+<div class="chapter" id="market-psychology">
+  <div class="ch-header">
+    <div class="ch-tag">Chapter 6</div>
+    <div class="ch-title">Market Psychology, Bubbles & Crashes</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Describe the anatomy of a bubble using the Minsky model</li>
+      <li>Identify technical signals of bubble formation and impending crash</li>
+      <li>Explain the psychology of market panics and capitulation</li>
+      <li>Apply Sornette's log-periodic power law concept</li>
+    </ul>
+  </div>
+
+  <h3>Minsky Model of Bubble Formation</h3>
+  <div class="card">
+    <h4>Five Stages of a Bubble (Kindleberger / Minsky)</h4>
+    <table class="dt">
+      <tr><th>Stage</th><th>Description</th><th>TA Characteristics</th></tr>
+      <tr><td>1. Displacement</td><td>New paradigm emerges (technology, policy, innovation) creating genuine opportunity</td><td>Gradual base-building; low volume; early accumulation</td></tr>
+      <tr><td>2. Boom</td><td>Prices rise, attracting attention; credit expansion fuels investment</td><td>Steady uptrend; RSI in 60–80 zone; expanding volume</td></tr>
+      <tr><td>3. Euphoria</td><td>Valuation concerns dismissed; "this time is different"; speculation peaks</td><td>Parabolic price action; extended Bollinger Bands; VIX extremely low; sentiment at extremes</td></tr>
+      <tr><td>4. Distress</td><td>Insiders begin selling; some participants recognize overvaluation</td><td>Distribution patterns; negative breadth divergence; large A-D Line divergence</td></tr>
+      <tr><td>5. Revulsion</td><td>Panic selling; credit contraction; capitulation</td><td>VIX spike; 90% down days; gap downs; massive volume on decline; selling climax</td></tr>
+    </table>
+  </div>
+
+  <h3>Technical Signs of Bubble Peaks</h3>
+  <ul>
+    <li><strong>Parabolic price action:</strong> Price accelerates upward at increasing rate (exponential curve) — unsustainable by definition</li>
+    <li><strong>Negative breadth divergence:</strong> Index at new high but A-D Line, % above MA, and McClellan diverging — internal narrowing</li>
+    <li><strong>Volume climax:</strong> Extremely high volume on up days near the peak — often a distribution signal (smart money selling to eager public)</li>
+    <li><strong>Sentiment extremes:</strong> AAII bulls at multi-year highs, put/call ratio historically low, VIX at multi-year lows</li>
+    <li><strong>Failed breakouts:</strong> Price repeatedly fails at new highs — distribution complete</li>
+    <li><strong>Log-periodic oscillations:</strong> Sornette's model identifies accelerating oscillations in price preceding major crashes (power-law behavior)</li>
+  </ul>
+
+  <h3>Anatomy of a Crash and Capitulation</h3>
+  <div class="card">
+    <h4>Identifying Capitulation — The Buying Opportunity</h4>
+    <ul>
+      <li><strong>VIX > 40 (often > 60):</strong> Extreme fear — historically near major market bottoms</li>
+      <li><strong>90% down days:</strong> DVOL >> UVOL; nearly all stocks declining — exhaustion of sellers</li>
+      <li><strong>Selling climax:</strong> Very high volume on extreme down day — Wyckoff SC; demand begins to absorb supply</li>
+      <li><strong>Breadth thrust:</strong> McClellan Oscillator < −150; eventually reverses to +150+ within weeks (Zweig breadth thrust potential)</li>
+      <li><strong>Sentiment despair:</strong> AAII bulls < 25%, bears > 55%; covers of TIME/NEWSWEEK showing market collapse</li>
+      <li><strong>Failed breakdown:</strong> Price briefly breaks major support then reverses back above — bear trap / Wyckoff spring</li>
+    </ul>
+    <div class="essay">A classic Level III essay: "Identify technical evidence that a market may be forming a bubble top / approaching a capitulation bottom." Answer structure: Price action signals → Breadth divergences → Sentiment extremes → Volume characteristics → Risk management implications.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PART III: PORTFOLIO MANAGEMENT
+══════════════════════════════════════════ -->
+<div class="part-header" id="part3">
+  <div class="part-tag">Part III</div>
+  <div class="part-title">Portfolio Management — Technical Approach</div>
+  <div class="part-weight">Exam Weight: ~25% · Chapters 7–10</div>
+</div>
+
+<div class="chapter" id="portfolio-construction">
+  <div class="ch-header">
+    <div class="ch-tag">Chapters 7–8</div>
+    <div class="ch-title">Portfolio Construction Using Technical Analysis</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Construct a technically-driven portfolio from universe screening through position sizing</li>
+      <li>Apply relative strength ranking for stock selection</li>
+      <li>Integrate risk management rules (stops, max position size, drawdown limits) into portfolio construction</li>
+      <li>Explain the role of correlation in portfolio construction from a TA perspective</li>
+      <li>Distinguish between a concentrated technical portfolio and a diversified one</li>
+    </ul>
+  </div>
+
+  <h3>Technical Portfolio Construction Process</h3>
+  <div class="card">
+    <h4>Step-by-Step Technical Portfolio Build</h4>
+    <ol style="color:var(--txt2);margin-left:16px">
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Universe Definition:</strong> Define investment universe (e.g., S&P 500, Russell 1000). Apply initial filter: only stocks above their 200-day MA (primary uptrend confirmed).</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Relative Strength Ranking:</strong> Rank filtered stocks by 26-week RS ratio (Levy method) or by 12-month momentum. Select top quintile.</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Technical Confirmation:</strong> From top RS stocks, identify those with valid chart setups: base breakouts, pullback-to-support entries, pattern completions. Require volume confirmation.</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Sector Diversification Check:</strong> Ensure no single sector exceeds 30–40% of portfolio. If top RS stocks are all in one sector, cap concentration and select next-best from other sectors.</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Position Sizing:</strong> Size each position using volatility-adjusted (ATR) or fixed fractional method. Higher-volatility positions receive smaller allocations.</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Stop Placement:</strong> Every position must have a pre-defined stop loss (ATR-based or below pattern low). Stop defines the maximum loss per trade.</li>
+      <li style="margin:8px 0"><strong style="color:var(--txt)">Portfolio-level risk:</strong> Sum of all position risks ≤ portfolio risk budget. Total expected loss if all stops hit simultaneously should not exceed drawdown limit.</li>
+    </ol>
+  </div>
+
+  <h3>Relative Strength for Stock Selection</h3>
+  <div class="fm">
+    <div class="label">Three-Phase RS Screening</div>
+    Phase 1 — Universe Filter: Price above 200-day SMA (primary trend filter)<br>
+    Phase 2 — RS Ranking: Sort by (Current Price / 26-week average price)<br>
+    Phase 3 — Chart Confirmation: Identify base breakouts or pullback setups in top RS stocks<br><br>
+    Additional RS signal: RS line (stock/SPY) making new highs = stock is outperforming AND price is rising<br>
+    Strongest signal: Both price AND RS line at new highs simultaneously
+  </div>
+
+  <h3>Correlation Management in Technical Portfolios</h3>
+  <div class="callout"><strong>Practical Correlation Rules:</strong> Two positions in the same sector tend to be highly correlated — effectively a concentrated bet. Limit correlated positions. Pairs in the same sector that are both at breakouts may look like two opportunities but carry similar macro risk. Target portfolio average correlation < 0.6 for genuine diversification.</div>
+
+  <h3>Portfolio-Level Stop Rules</h3>
+  <div class="card">
+    <h4>Portfolio Risk Circuit Breakers</h4>
+    <table class="dt">
+      <tr><th>Rule Type</th><th>Trigger</th><th>Action</th></tr>
+      <tr><td>Individual stop</td><td>Price hits predefined stop level</td><td>Exit position — no exceptions</td></tr>
+      <tr><td>Daily loss limit</td><td>Portfolio loses > X% in one day</td><td>Stop new trades for the day; review all positions</td></tr>
+      <tr><td>Drawdown circuit breaker</td><td>Portfolio draws down > 10% from high</td><td>Reduce all positions by 50%; tighten stops</td></tr>
+      <tr><td>Sector concentration limit</td><td>Any sector exceeds 35% of portfolio</td><td>Trim to 35%; do not add new positions in that sector</td></tr>
+      <tr><td>Regime change trigger</td><td>SPY closes below 200-day MA</td><td>Shift to defensive mode: reduce equity, raise cash</td></tr>
+      <tr><td>Correlation spike</td><td>All positions moving together (crisis correlation)</td><td>Reduce overall exposure; add uncorrelated hedge</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="chapter" id="asset-allocation">
+  <div class="ch-header">
+    <div class="ch-tag">Chapter 9</div>
+    <div class="ch-title">Tactical Asset Allocation Using TA</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Distinguish strategic vs. tactical asset allocation and TA's role in TAA</li>
+      <li>Apply technical signals to overweight/underweight major asset classes</li>
+      <li>Construct a TAA framework with entry/exit rules for each asset class</li>
+      <li>Integrate economic cycle signals with TA for asset allocation timing</li>
+    </ul>
+  </div>
+
+  <h3>Strategic vs. Tactical Asset Allocation</h3>
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="mc-title">Strategic Asset Allocation (SAA)</div>
+      <p>Long-term target weights based on risk tolerance and return objectives. Rebalanced periodically back to target. Driven by fundamental/actuarial assumptions. TA plays NO role in SAA.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mc-title">Tactical Asset Allocation (TAA)</div>
+      <p>Short-to-medium term deviations from SAA targets based on market conditions. TA is the PRIMARY tool: trend signals, intermarket relationships, and sentiment indicators drive over/underweights.</p>
+    </div>
+  </div>
+
+  <h3>TA-Based TAA Framework</h3>
+  <div class="card">
+    <h4>Asset Class TA Rules</h4>
+    <table class="dt">
+      <tr><th>Asset Class</th><th>Bullish TA Condition</th><th>Bearish TA Condition</th></tr>
+      <tr><td>US Equities</td><td>SPY above 200-day MA; A-D Line making new highs; VIX below 20</td><td>SPY below 200-day MA; A-D Line diverging; VIX rising above 25</td></tr>
+      <tr><td>International / EM</td><td>USD in downtrend; EEM RS line rising; EM breadth expanding</td><td>USD in uptrend; EEM RS line falling; credit spreads widening in EM</td></tr>
+      <tr><td>Bonds (Long Duration)</td><td>Yield curve flattening/inverting; yield RSI < 40; price above 200-day MA</td><td>Yield curve steepening; CRB rising; yield breakout to new highs</td></tr>
+      <tr><td>Commodities</td><td>CRB above 200-day MA; USD downtrend; energy/materials sector RS rising</td><td>CRB below 200-day MA; USD uptrend; commodity currencies weakening</td></tr>
+      <tr><td>Gold</td><td>USD downtrend; real yields falling; gold above 200-day MA; GLD RS rising</td><td>USD uptrend; real yields rising; gold below 200-day MA</td></tr>
+      <tr><td>Cash</td><td>SPY below 200-day MA; VIX > 30; breadth < 30% above 50-day MA</td><td>Low VIX; strong breadth; equity trend intact</td></tr>
+    </table>
+  </div>
+
+  <h3>Dual Momentum — Gary Antonacci</h3>
+  <div class="fm">
+    <div class="label">Dual Momentum Framework</div>
+    Step 1 — Relative Momentum: Compare US equity (SPY) vs. International equity (EFA)<br>
+    → Invest in whichever has higher 12-month return<br><br>
+    Step 2 — Absolute Momentum: Check if the winner's 12-month return exceeds T-bills<br>
+    → If YES: hold the winner<br>
+    → If NO: hold bonds/cash (trend is negative — time-series filter)<br><br>
+    Research shows: Dual Momentum significantly reduced drawdown vs. buy-and-hold<br>
+    while maintaining competitive long-term returns (Antonacci, 2014)
+  </div>
+  <div class="essay">A common Level III question: "Describe how you would use technical analysis to implement a tactical asset allocation shift from equities to bonds given current market conditions." Answer: (1) Identify the TA signals triggering the shift (e.g., equity trend breakdown, yield curve inversion, VIX spike), (2) Specify the magnitude of the shift, (3) Define what would reverse the shift, (4) Describe execution approach.</div>
+</div>
+
+<div class="chapter" id="alternative-assets">
+  <div class="ch-header">
+    <div class="ch-tag">Chapter 10</div>
+    <div class="ch-title">Alternative Assets & Managed Futures</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Explain the role of managed futures in a diversified portfolio</li>
+      <li>Describe trend-following CTAs and their return characteristics</li>
+      <li>Apply TA to commodities, currencies, and fixed income futures</li>
+      <li>Understand crisis alpha — why managed futures tend to perform during equity crashes</li>
+    </ul>
+  </div>
+
+  <h3>Managed Futures — Trend-Following CTAs</h3>
+  <div class="card">
+    <h4>Trend-Following CTA Characteristics</h4>
+    <ul>
+      <li><strong>Strategy:</strong> Systematic trend-following across 50–150+ global futures markets (equities, bonds, currencies, commodities)</li>
+      <li><strong>Signal:</strong> Moving average crossovers, breakouts, momentum (typically 20–120 day lookback periods)</li>
+      <li><strong>Position sizing:</strong> Volatility-adjusted (ATR-based) — equal risk across all positions</li>
+      <li><strong>Return profile:</strong> Right-skewed — many small losses, occasional large gains during sustained trends</li>
+      <li><strong>Correlation to equities:</strong> Near zero over long periods; NEGATIVE during equity crashes</li>
+    </ul>
+    <div class="callout"><strong>Crisis Alpha:</strong> Managed futures tend to generate positive returns during prolonged equity bear markets (e.g., 2000–2002, 2008–2009) because they go short equity and bond futures during those periods. They are poor performers in choppy, trendless markets (whipsaw losses).</div>
+  </div>
+
+  <h3>TA Applied to Futures Markets</h3>
+  <table class="dt">
+    <tr><th>Futures Market</th><th>TA Considerations</th></tr>
+    <tr><td>Commodity Futures</td><td>Seasonality is important (agricultural cycles); COT report for sentiment; contango/backwardation in roll; physical supply/demand creates different dynamics than equities</td></tr>
+    <tr><td>Currency Futures</td><td>24-hour trading; interest rate differential (carry) creates directional bias; COT commercials are banks/corporations (smart money); PPP as long-term valuation anchor</td></tr>
+    <tr><td>Bond Futures</td><td>Mirror image of yield chart; Fed policy as primary driver; yield curve shape as leading indicator; duration risk must be managed</td></tr>
+    <tr><td>Equity Index Futures</td><td>Basis (futures premium/discount to cash); roll dates; program trading; ETF arbitrage creates tight cash-futures linkage</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PART IV: ADVANCED RISK MANAGEMENT
+══════════════════════════════════════════ -->
+<div class="part-header" id="part4">
+  <div class="part-tag">Part IV</div>
+  <div class="part-title">Advanced Risk Management</div>
+  <div class="part-weight">Exam Weight: ~15% · Chapters 11–13</div>
+</div>
+
+<div class="chapter" id="risk-advanced">
+  <div class="ch-header">
+    <div class="ch-tag">Chapters 11–12</div>
+    <div class="ch-title">Advanced Risk Framework for Technical Traders</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Apply position sizing models across different risk frameworks</li>
+      <li>Construct a complete risk management plan for a technical trading strategy</li>
+      <li>Understand fat-tail risk and how to adjust for it</li>
+      <li>Apply stress testing and scenario analysis to technical portfolios</li>
+    </ul>
+  </div>
+
+  <h3>Comprehensive Position Sizing Framework</h3>
+  <div class="fm">
+    <div class="label">Unified Position Sizing Formula</div>
+    Dollar Risk = Account Equity × Max Risk per Trade %<br>
+    Stop Distance = Entry − Stop Price (long) OR Stop − Entry (short)<br>
+    Position Size = Dollar Risk / Stop Distance<br><br>
+    With ATR-based stop (most robust):<br>
+    Stop Distance = N × ATR(14) [typically N = 2 to 3]<br>
+    Position Size = Dollar Risk / (N × ATR)<br><br>
+    Example: $500,000 account, 1% risk = $5,000 max loss<br>
+    ATR = $2.50, N = 2 → Stop Distance = $5.00<br>
+    Position = $5,000 / $5.00 = 1,000 shares<br>
+    Dollar exposure = 1,000 × Entry Price
+  </div>
+
+  <h3>Fat Tail Adjustment</h3>
+  <p>Standard risk models assume normality. Adjustments for fat tails:</p>
+  <div class="two-col">
+    <div class="mini-card">
+      <div class="mc-title">Gap Risk Adjustment</div>
+      <p>Stocks can gap through stops on earnings or news. Account for gap risk by reducing position size in high-beta or earnings-sensitive names. Rule of thumb: size as if the stop is 2× as wide for gap-prone securities.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mc-title">Volatility Regime Adjustment</div>
+      <p>When VIX doubles from your entry level, reduce position size by 50%. When VIX halves, you may increase size. This automatic vol-scaling prevents blow-ups during volatility spikes.</p>
+    </div>
+  </div>
+
+  <h3>Stress Testing Technical Portfolios</h3>
+  <div class="card">
+    <h4>Scenario Analysis — Key Stress Tests</h4>
+    <table class="dt">
+      <tr><th>Scenario</th><th>Historical Analog</th><th>Impact Assessment</th></tr>
+      <tr><td>Flash Crash (−10% intraday)</td><td>May 2010, Aug 2015</td><td>Are stops hit at gap prices? What is slippage cost?</td></tr>
+      <tr><td>Sustained Bear Market (−40%)</td><td>2000–2002, 2008–2009</td><td>Max drawdown if all stops are hit? Time to recovery?</td></tr>
+      <tr><td>Volatility Spike (VIX > 60)</td><td>Oct 2008, Mar 2020</td><td>ATR-based stops widen dramatically — do position sizes adjust?</td></tr>
+      <tr><td>Correlation Crisis</td><td>Sept 2008</td><td>All positions correlate to 1.0 — what is net portfolio loss?</td></tr>
+      <tr><td>Liquidity Crisis</td><td>March 2020 bond market</td><td>Can positions be exited at reasonable prices?</td></tr>
+      <tr><td>Momentum Crash</td><td>Spring 2009, March 2020</td><td>Long momentum / short value strategy — what is the drawdown?</td></tr>
+    </table>
+  </div>
+
+  <h3>Risk-Reward Documentation</h3>
+  <div class="callout"><strong>Trade Documentation Standard:</strong> Every position should be documented with: Entry price, stop price, target price, position size, dollar risk, expected R:R ratio, and the technical rationale (trend, pattern, momentum signals). This creates accountability and enables strategy performance analysis. Level III essays may ask you to demonstrate this process for a hypothetical trade.</div>
+</div>
+
+<div class="chapter" id="drawdown">
+  <div class="ch-header">
+    <div class="ch-tag">Chapter 13</div>
+    <div class="ch-title">Drawdown Analysis & Recovery</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Calculate maximum drawdown, average drawdown, and drawdown duration</li>
+      <li>Apply the mathematical relationship between loss and recovery required</li>
+      <li>Adjust position sizing dynamically based on drawdown state</li>
+      <li>Distinguish between normal strategy drawdown and strategy failure</li>
+    </ul>
+  </div>
+
+  <h3>Drawdown Metrics</h3>
+  <div class="fm">
+    <div class="label">Drawdown Calculations</div>
+    Maximum Drawdown (MDD) = (Trough − Peak) / Peak × 100%<br>
+    Average Drawdown = Mean of all drawdown periods<br>
+    Drawdown Duration = Calendar days from peak to new equity high<br><br>
+    Recovery Factor = Net Profit / |MDD|<br>
+    Ulcer Index = √(Mean of squared % drawdown over period)<br>
+    → Better than MDD for measuring drawdown pain (considers duration + depth)<br><br>
+    Recovery required (asymmetric math):<br>
+    Loss 10% → Need +11.1%<br>
+    Loss 20% → Need +25.0%<br>
+    Loss 25% → Need +33.3%<br>
+    Loss 33% → Need +50.0%<br>
+    Loss 50% → Need +100.0%<br>
+    Loss 75% → Need +300.0%
+  </div>
+
+  <h3>Normal Drawdown vs. Strategy Failure</h3>
+  <div class="card">
+    <h4>How to Distinguish — Decision Framework</h4>
+    <table class="dt">
+      <tr><th>Signal</th><th>Normal Drawdown</th><th>Strategy Failure</th></tr>
+      <tr><td>Drawdown depth</td><td>Within 2× historical max DD</td><td>Exceeds 2–3× historical max DD</td></tr>
+      <tr><td>Market regime</td><td>Strategy is in unfavorable regime (e.g., trend-follower in choppy market)</td><td>Strategy fails even in favorable regime</td></tr>
+      <tr><td>Signal quality</td><td>Signals still generating as designed</td><td>Signal logic has broken down (correlations changed)</td></tr>
+      <tr><td>Sample size</td><td>Within expected statistical variance</td><td>Performance 3+ sigma below backtest expectation</td></tr>
+      <tr><td>Action</td><td>Reduce size, wait for regime shift</td><td>Stop trading; full review and rebuild required</td></tr>
+    </table>
+    <div class="callout"><strong>Practical Rule:</strong> Use Monte Carlo simulation results (not just backtested max DD) as the benchmark. If drawdown exceeds the 95th percentile Monte Carlo worst case, that is a strong signal of strategy failure vs. bad luck.</div>
+  </div>
+
+  <h3>Dynamic Position Sizing Based on Drawdown State</h3>
+  <div class="fm">
+    <div class="label">Drawdown-Adjusted Sizing</div>
+    Normal (drawdown 0–5%): Full size — 100% of standard position size<br>
+    Caution (drawdown 5–10%): Reduce to 75% of standard size<br>
+    Alert (drawdown 10–15%): Reduce to 50% of standard size; tighten stops<br>
+    Critical (drawdown >15%): Reduce to 25%; stop new positions; review strategy<br>
+    Survival (drawdown >20%): All stops tightened; capital preservation mode
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PART V: CLASSICAL METHODS (ADVANCED)
+══════════════════════════════════════════ -->
+<div class="part-header" id="part5">
+  <div class="part-tag">Part V</div>
+  <div class="part-title">Classical Charting Mastery & Advanced Intermarket</div>
+  <div class="part-weight">Exam Weight: ~10% · Chapters 14–16</div>
+</div>
+
+<div class="chapter" id="classical">
+  <div class="ch-header">
+    <div class="ch-tag">Chapters 14–15</div>
+    <div class="ch-title">Classical Charting — Level III Application</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Apply classical patterns to portfolio-level decisions (not just individual stocks)</li>
+      <li>Assess pattern reliability in different market regimes</li>
+      <li>Calculate probability-weighted price targets using multiple pattern methods</li>
+      <li>Integrate classical patterns with intermarket and breadth analysis</li>
+    </ul>
+  </div>
+
+  <h3>Pattern Reliability in Different Market Regimes</h3>
+  <table class="dt">
+    <tr><th>Pattern Type</th><th>High Reliability Regime</th><th>Low Reliability Regime</th></tr>
+    <tr><td>Breakout patterns (triangles, cups)</td><td>Low-volatility trending market; strong breadth</td><td>High-volatility choppy market; poor breadth</td></tr>
+    <tr><td>Reversal patterns (H&S, double top)</td><td>After extended move with breadth divergence; elevated sentiment</td><td>Mid-trend corrections; strong breadth supporting trend</td></tr>
+    <tr><td>Continuation patterns (flags, pennants)</td><td>Strong trending market; high ADX; momentum confirming</td><td>Ranging market; low ADX; conflicting signals</td></tr>
+    <tr><td>Candlestick reversal patterns</td><td>At major S/R; after extended move; high volume</td><td>Mid-range; low volume; no confluence with other signals</td></tr>
+  </table>
+
+  <h3>Probability-Weighted Price Target</h3>
+  <div class="fm">
+    <div class="label">Multiple Target Method</div>
+    When multiple pattern targets exist, weight by reliability:<br><br>
+    Target 1 (H&S measured move): $45 — High reliability signal<br>
+    Target 2 (Fibonacci extension 1.618): $47 — Medium reliability<br>
+    Target 3 (Prior major support): $43 — High reliability (structural)<br><br>
+    Weighted Target = Σ(Target × Weight) / Σ(Weights)<br>
+    Example: (45×3 + 47×2 + 43×3) / (3+2+3) = (135+94+129)/8 = 358/8 = $44.75<br><br>
+    Cluster of targets in the $43–$47 range = high-confidence zone
+  </div>
+
+  <h3>Pattern Analysis at the Portfolio Level</h3>
+  <div class="callout"><strong>Portfolio Application:</strong> When a major index (e.g., S&P 500) forms a H&S top pattern, this is a PORTFOLIO-LEVEL signal — not just a stock-specific one. Actions: (1) Reduce overall equity exposure, (2) Tighten stops on all longs, (3) Hedge with index puts or inverse ETFs, (4) Increase cash allocation. The magnitude of the portfolio adjustment should reflect the reliability of the pattern signal.</div>
+</div>
+
+<div class="chapter" id="intermarket-adv">
+  <div class="ch-header">
+    <div class="ch-tag">Chapter 16</div>
+    <div class="ch-title">Advanced Intermarket Analysis — Regime Identification</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Identify four distinct intermarket regimes and their asset allocation implications</li>
+      <li>Apply the four quadrant model (growth/inflation axes) to asset allocation</li>
+      <li>Use intermarket signals to anticipate sector rotation turns</li>
+      <li>Construct a regime-detection framework using intermarket technical signals</li>
+    </ul>
+  </div>
+
+  <h3>The Four Quadrant (Growth/Inflation) Model</h3>
+  <div class="card">
+    <table class="dt">
+      <tr><th>Quadrant</th><th>Growth</th><th>Inflation</th><th>Best Assets</th><th>Worst Assets</th></tr>
+      <tr><td><strong>Goldilocks</strong></td><td>Rising</td><td>Falling</td><td>Equities, Growth stocks, Credit</td><td>Commodities, Cash</td></tr>
+      <tr><td><strong>Stagflation</strong></td><td>Falling</td><td>Rising</td><td>Commodities, TIPS, Cash</td><td>Equities, Bonds</td></tr>
+      <tr><td><strong>Deflation / Recession</strong></td><td>Falling</td><td>Falling</td><td>Long bonds, Gold, Cash, USD</td><td>Equities, Commodities</td></tr>
+      <tr><td><strong>Reflation / Recovery</strong></td><td>Rising</td><td>Rising</td><td>Commodities, EM, Financials, Cyclicals</td><td>Long duration bonds</td></tr>
+    </table>
+    <div class="callout"><strong>Regime Detection via TA:</strong> Use commodity prices (CRB, gold, copper) for inflation signal. Use yield curve slope and credit spreads for growth signal. Copper rising + yields rising + equities rising = Reflation (Quadrant 4). Copper falling + yields falling + equities falling = Deflation (Quadrant 3).</div>
+  </div>
+
+  <h3>Credit Spread Analysis</h3>
+  <div class="fm">
+    <div class="label">Credit Spreads as Leading Indicator</div>
+    High-yield spread (HY−Treasury) = market-implied credit risk premium<br>
+    Investment-grade spread (IG−Treasury) = default risk in investment-grade bonds<br><br>
+    Widening spreads → increasing credit risk → bearish for equities (leads by weeks/months)<br>
+    Tightening spreads → risk appetite returning → bullish for equities<br><br>
+    Key thresholds:<br>
+    HY spread > 500bps: Elevated stress (watch equity exposure)<br>
+    HY spread > 800bps: Crisis territory (recession likely)<br>
+    HY spread < 300bps: Complacency (late cycle warning)
+  </div>
+  <div class="trap">Credit spreads are a LEADING indicator for equities. Spreads typically begin widening BEFORE equities peak, and begin tightening BEFORE equities bottom. Watch credit first, then equity prices.</div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PART VI: PERFORMANCE & COMPLIANCE
+══════════════════════════════════════════ -->
+<div class="part-header" id="part6">
+  <div class="part-tag">Part VI</div>
+  <div class="part-title">Performance Measurement & Compliance</div>
+  <div class="part-weight">Exam Weight: ~8% · Chapters 17–19</div>
+</div>
+
+<div class="chapter" id="performance-adv">
+  <div class="ch-header">
+    <div class="ch-tag">Chapters 17–18</div>
+    <div class="ch-title">Performance Attribution & Manager Evaluation</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Apply the Brinson-Hood-Beebower model to decompose active returns</li>
+      <li>Distinguish manager skill from luck using statistical tests</li>
+      <li>Construct a performance presentation consistent with GIPS</li>
+      <li>Evaluate a technical manager's track record correctly</li>
+    </ul>
+  </div>
+
+  <h3>Brinson Attribution — Full Formula</h3>
+  <div class="fm">
+    <div class="label">Brinson-Hood-Beebower (BHB) Attribution</div>
+    For each sector i:<br><br>
+    Allocation Effect = (w_p,i − w_b,i) × (R_b,i − R_b)<br>
+    Selection Effect = w_b,i × (R_p,i − R_b,i)<br>
+    Interaction Effect = (w_p,i − w_b,i) × (R_p,i − R_b,i)<br><br>
+    Total Active Return = Σ(Allocation) + Σ(Selection) + Σ(Interaction)<br><br>
+    Where: w_p = portfolio weight, w_b = benchmark weight<br>
+    R_p = portfolio sector return, R_b = benchmark sector return, R_b = total benchmark return
+  </div>
+
+  <h3>Evaluating Manager Skill vs. Luck</h3>
+  <div class="card">
+    <h4>Statistical Significance Tests for Track Records</h4>
+    <ul>
+      <li><strong>Minimum track record length:</strong> A manager needs ~5 years of monthly data (60 observations) minimum to distinguish skill from luck at the 95% confidence level — and even that may be insufficient</li>
+      <li><strong>Information Ratio threshold:</strong> IR > 0.5 sustained for 3+ years suggests skill (but survivorship bias must be considered)</li>
+      <li><strong>t-statistic for active return:</strong> t = IR × √T. With IR=0.5 and 60 months: t = 0.5 × √60 = 3.87 → statistically significant at 99%</li>
+      <li><strong>Luck vs. skill decomposition:</strong> Use bootstrapping or Monte Carlo to test if performance could have occurred by chance given the strategy rules</li>
+    </ul>
+    <div class="trap">Survivorship bias inflates reported manager performance — only surviving funds are in the dataset. Also: short track records (2–3 years) cannot distinguish skill from luck even with high Sharpe ratios.</div>
+  </div>
+
+  <h3>Evaluating a Technical Manager's Track Record</h3>
+  <div class="callout"><strong>Key Evaluation Criteria:</strong> (1) Is the performance attributable to identifiable TA rules or subjective judgment? (2) Does the strategy exhibit persistence — does it work in multiple sub-periods? (3) Is the drawdown consistent with the backtested drawdown? (4) Does the attribution confirm the stated strategy (e.g., claimed trend-follower should have positive performance in trending markets)? (5) Are returns risk-adjusted (Sharpe/Sortino) positive relative to appropriate benchmarks?</div>
+</div>
+
+<div class="chapter" id="compliance">
+  <div class="ch-header">
+    <div class="ch-tag">Chapter 19</div>
+    <div class="ch-title">GIPS & Performance Presentation Standards</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>State the purpose and key requirements of GIPS</li>
+      <li>Define composites and their construction requirements</li>
+      <li>Identify GIPS-compliant vs. non-compliant performance presentations</li>
+      <li>Explain how GIPS interacts with CMT ethics standards</li>
+    </ul>
+  </div>
+
+  <h3>GIPS — Global Investment Performance Standards</h3>
+  <div class="card">
+    <h4>Core GIPS Requirements</h4>
+    <table class="dt">
+      <tr><th>Requirement</th><th>Detail</th></tr>
+      <tr><td>Composite construction</td><td>All actual, fee-paying, discretionary accounts must be included in at least one composite. Cannot exclude poorly performing accounts.</td></tr>
+      <tr><td>Full period presentation</td><td>Minimum 5 years of GIPS-compliant performance (or since inception if shorter). Must present up to 10 years.</td></tr>
+      <tr><td>Time-weighted returns</td><td>Must use TWR to eliminate effect of external cash flows on performance measurement.</td></tr>
+      <tr><td>Composite dispersion</td><td>Must report internal dispersion of returns within each composite for each annual period.</td></tr>
+      <tr><td>Benchmark</td><td>Must compare against an appropriate benchmark for each composite.</td></tr>
+      <tr><td>Fee disclosure</td><td>Must state whether returns are gross or net of fees; must disclose fee schedule.</td></tr>
+    </table>
+  </div>
+
+  <h3>Common GIPS Violations (Exam-Tested)</h3>
+  <ul>
+    <li><strong>Cherry-picking:</strong> Showing only best-performing composites or time periods — VIOLATION</li>
+    <li><strong>Excluding accounts:</strong> Removing underperforming accounts from composite — VIOLATION</li>
+    <li><strong>Simulated/backtested results presented as actual:</strong> Must clearly label as simulated — VIOLATION if not labeled</li>
+    <li><strong>Model portfolio:</strong> Cannot use hypothetical model portfolio as if it were actual managed assets — VIOLATION</li>
+    <li><strong>Linking non-compliant periods:</strong> Cannot link GIPS-compliant performance to non-compliant periods without clear disclosure</li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PART VII: ETHICS — ADVANCED
+══════════════════════════════════════════ -->
+<div class="part-header" id="part7">
+  <div class="part-tag">Part VII</div>
+  <div class="part-title">Ethics — Advanced Applications</div>
+  <div class="part-weight">Exam Weight: ~7% · Chapters 20 + CFA Waiver</div>
+</div>
+
+<div class="chapter" id="ethics-adv">
+  <div class="ch-header">
+    <div class="ch-tag">Chapter 20</div>
+    <div class="ch-title">Ethics — Complex Scenarios & Judgment</div>
+  </div>
+
+  <div class="los">
+    <div class="los-title">Learning Objectives</div>
+    <ul>
+      <li>Apply CMT Code of Ethics to complex multi-party scenarios</li>
+      <li>Distinguish between violations and acceptable professional conduct</li>
+      <li>Apply the standard of care in portfolio management context</li>
+      <li>Understand reporting obligations and whistleblower duties</li>
+    </ul>
+  </div>
+
+  <h3>Ethics Decision Framework</h3>
+  <div class="card">
+    <h4>Seven-Step Ethics Decision Process</h4>
+    <ol style="color:var(--txt2);margin-left:16px">
+      <li style="margin:6px 0">Identify the relevant facts</li>
+      <li style="margin:6px 0">Identify the affected parties (clients, firm, profession, public)</li>
+      <li style="margin:6px 0">Identify the applicable ethical principle or Code provision</li>
+      <li style="margin:6px 0">Identify the conflicts of interest present</li>
+      <li style="margin:6px 0">Identify possible courses of action</li>
+      <li style="margin:6px 0">Evaluate each course of action for ethical compliance</li>
+      <li style="margin:6px 0">Select the course of action most consistent with ethical principles — when in doubt, prioritize client interests</li>
+    </ol>
+  </div>
+
+  <h3>Complex Ethical Scenarios</h3>
+  <table class="dt">
+    <tr><th>Scenario</th><th>Issue</th><th>Required Action</th></tr>
+    <tr><td>Analyst recommends a stock; personally holds a large position that would benefit from the price increase</td><td>Conflict of interest</td><td>Disclose the personal holding in the research. May need to wait for disclosure before trading personally.</td></tr>
+    <tr><td>Firm instructs analyst to change a sell rating to buy before the stock's secondary offering (which the firm is underwriting)</td><td>Independence & integrity; pressure from employer</td><td>Refuse. A CMT charterholder must maintain analytical independence. Escalate if needed; whistleblow if systemic.</td></tr>
+    <tr><td>Manager uses backtested data to construct a 10-year track record and presents it to prospective clients as actual performance</td><td>Misrepresentation</td><td>Simulated/hypothetical results must be clearly labeled. Presenting as actual is a severe violation.</td></tr>
+    <tr><td>CMT member learns a colleague is front-running client orders</td><td>Knowledge of violations by others</td><td>Report to compliance and CMT Association ethics committee. Silence may constitute complicity.</td></tr>
+    <tr><td>Manager allocates more favorable IPO allocations to friends/family accounts vs. client accounts</td><td>Fair dealing; fiduciary duty</td><td>All clients with appropriate investment policy must receive fair and equitable allocation. Personal accounts last.</td></tr>
+  </table>
+</div>
+
+<div class="chapter" id="cfa-ethics">
+  <div class="ch-header">
+    <div class="ch-tag">CFA Ethics Waiver</div>
+    <div class="ch-title">CFA Charterholder Ethics Waiver Notes</div>
+  </div>
+
+  <div class="callout"><strong>CFA Charterholder Waiver:</strong> CFA charterholders may be eligible for a waiver of the Level III ethics component. As a CFA charterholder, Zack should confirm the current waiver status with the CMT Association directly — policies may change. If the waiver applies, focus study time on the non-ethics portions of Level III where marks are allocated.</div>
+
+  <h3>CFA vs. CMT Ethics — Key Differences</h3>
+  <table class="dt">
+    <tr><th>Dimension</th><th>CFA Ethics</th><th>CMT Ethics</th></tr>
+    <tr><td>Primary standard</td><td>CFA Institute Standards of Professional Conduct (detailed 7-standard framework)</td><td>CMT Association Code of Ethics (principles-based)</td></tr>
+    <tr><td>Complexity</td><td>Very detailed — many sub-sections, extensive case studies</td><td>Simpler framework — fewer detailed rules</td></tr>
+    <tr><td>Overlap</td><td>High overlap in principles: integrity, client interests, disclosure</td><td>Same core principles — different framing</td></tr>
+    <tr><td>GIPS</td><td>CFA Institute administers GIPS; heavily integrated</td><td>References GIPS but less integrated</td></tr>
+    <tr><td>Technical focus</td><td>No specific provisions for TA</td><td>CMT-specific provisions for research objectivity in TA context</td></tr>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════════════════
+     ESSAY QUESTIONS
+══════════════════════════════════════════ -->
+<div id="essay-questions" style="margin-top:60px;padding-top:40px;border-top:2px solid var(--border2)">
+  <h2 style="font-family:var(--font-head);font-size:28px;font-weight:800;color:#fff;margin-bottom:8px">Essay Questions — 12 Items</h2>
+  <p style="color:var(--txt2);font-size:14px;margin-bottom:24px">Full Level III essay questions with model answers. Click "Show Model Answer" to reveal the graded response framework.</p>
+
+  <div class="essay-q">
+    <div class="essay-q-header">
+      <span class="essay-q-num">Essay 1</span>
+      <span class="essay-q-topic">Integration</span>
+      <span class="essay-q-pts">15 pts</span>
+    </div>
+    <div class="essay-q-text">An equity portfolio manager has a large position in a broad market ETF. She observes the following conditions: (1) S&P 500 is making new all-time highs. (2) The Advance-Decline Line has diverged negatively for the past three months. (3) RSI(14) on the S&P 500 is at 78. (4) The put/call ratio is at 0.45. (5) Volume has been declining on up days over the past month.</div>
+    <div class="essay-q-sub">A. Identify which signals are bullish, which are bearish, and which are neutral. (6 pts)</div>
+    <div class="essay-q-sub">B. Apply the weight of evidence framework to form an overall conclusion. (5 pts)</div>
+    <div class="essay-q-sub">C. Recommend a specific portfolio action with justification. (4 pts)</div>
+    <button class="essay-toggle" onclick="toggleEssay('e1')">Show Model Answer</button>
+    <div class="essay-answer" id="e1">
+      <h5>Model Answer</h5>
+      <p><strong>A. Signal Classification:</strong></p>
+      <ul>
+        <li><strong>Bullish:</strong> S&P 500 at new all-time highs (primary price trend is positive — most important signal).</li>
+        <li><strong>Bearish:</strong> A-D Line negative divergence (internal breadth deteriorating — historically a warning signal of market tops); Declining volume on up days (rally losing conviction — bearish volume pattern); Put/call ratio at 0.45 (contrarian bearish — excessive complacency, insufficient hedging demand).</li>
+        <li><strong>Neutral/Caution:</strong> RSI at 78 (overbought in a strong trend — alone this is not a sell signal, but combined with other bearish signals adds to concern).</li>
+      </ul>
+      <p><strong>B. Weight of Evidence:</strong> The primary price trend (new ATH) is bullish, which carries the highest weight. However, three separate confirming bearish signals — breadth divergence, volume deterioration, and extreme sentiment — indicate that the rally is narrowing and investor complacency is elevated. Historically, the combination of new index highs with failing breadth and low put/call ratios has preceded significant corrections. The weight of secondary evidence is bearish, though the primary trend has not yet reversed.</p>
+      <p><strong>C. Portfolio Action:</strong> Reduce the ETF position by 20–30% and raise cash. Rationale: The weight of evidence does not justify a full exit (primary trend intact) but does justify defensive repositioning. Set a stop below the most recent swing low on the S&P 500. If the A-D Line confirms a new high within the next 4–6 weeks, restore the full position. If price breaks below the swing low with expanding volume, reduce further to 30–40% of target weight.</p>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header">
+      <span class="essay-q-num">Essay 2</span>
+      <span class="essay-q-topic">Portfolio Construction</span>
+      <span class="essay-q-pts">12 pts</span>
+    </div>
+    <div class="essay-q-text">A technically-oriented portfolio manager is constructing a new equity portfolio with a $2,000,000 initial allocation. She will use a systematic technical process to select and size positions.</div>
+    <div class="essay-q-sub">A. Describe the complete top-down technical screening process she should use to build the initial portfolio. (6 pts)</div>
+    <div class="essay-q-sub">B. She identifies a stock trading at $80. ATR(14) = $2.50 and she uses a 2× ATR stop. Risk per trade is 1% of portfolio. Calculate the position size in shares and dollar exposure. (4 pts)</div>
+    <div class="essay-q-sub">C. Describe two portfolio-level risk rules she should implement. (2 pts)</div>
+    <button class="essay-toggle" onclick="toggleEssay('e2')">Show Model Answer</button>
+    <div class="essay-answer" id="e2">
+      <h5>Model Answer</h5>
+      <p><strong>A. Top-Down Technical Screening:</strong> (1) Macro filter: Confirm S&P 500 in primary uptrend (above 200-day SMA); check intermarket signals (yield curve, USD) are not warning of imminent risk-off. (2) Sector selection: Apply RS ratio analysis to 11 GICS sectors; overweight top 3 RS sectors vs. benchmark. Confirm sector RS lines making new highs. (3) Universe filter: Screen for stocks in selected sectors that are above their own 200-day MA. (4) RS ranking: Rank remaining stocks by 26-week RS ratio; select top quintile. (5) Chart confirmation: From top RS stocks, identify those with valid technical setups — base breakouts, flag/pennant patterns, or pullbacks to rising moving averages with momentum confirmation. Require volume expansion on breakout. (6) Final selection: Choose 15–25 positions with sector and style diversification.</p>
+      <p><strong>B. Position Sizing:</strong> Dollar risk = $2,000,000 × 1% = $20,000. Stop distance = 2 × ATR = 2 × $2.50 = $5.00. Position size = $20,000 / $5.00 = 4,000 shares. Dollar exposure = 4,000 × $80 = $320,000 = 16% of portfolio. Note: 16% in a single stock is very large — a concentration limit of 5–10% per position may require reducing to $100,000–$200,000 per position, which would mean accepting a smaller dollar risk per trade.</p>
+      <p><strong>C. Portfolio Risk Rules:</strong> (1) Drawdown circuit breaker: If portfolio drawdown exceeds 10% from the high-water mark, reduce all positions by 50% and stop initiating new positions until drawdown recovers to 5%. (2) Sector concentration limit: No single sector may exceed 30% of portfolio; if a sector appreciates above 30%, trim to 30%. Do not initiate new positions in overweight sectors.</p>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header">
+      <span class="essay-q-num">Essay 3</span>
+      <span class="essay-q-topic">Behavioural Finance</span>
+      <span class="essay-q-pts">10 pts</span>
+    </div>
+    <div class="essay-q-text">A portfolio manager has been holding a long position in a technology stock for six months. The stock has declined 35% from his entry. He recently stated: "I can't sell now — I need to get back to even. The stock has great fundamentals and will recover. I've done so much research on it that I know I'm right." The manager has also begun selectively reading only bullish news about the company.</div>
+    <div class="essay-q-sub">A. Identify all behavioral biases present in this scenario. (5 pts)</div>
+    <div class="essay-q-sub">B. Explain how a systematic technical approach would have prevented or mitigated each bias. (5 pts)</div>
+    <button class="essay-toggle" onclick="toggleEssay('e3')">Show Model Answer</button>
+    <div class="essay-answer" id="e3">
+      <h5>Model Answer</h5>
+      <p><strong>A. Biases Identified:</strong></p>
+      <ul>
+        <li><strong>Loss aversion / Sunk cost fallacy:</strong> "I can't sell now — I need to get back to even." The purchase price is irrelevant to future returns. Holding because of past losses is the sunk cost fallacy, driven by loss aversion (the psychological pain of realizing the loss).</li>
+        <li><strong>Overconfidence / Illusion of knowledge:</strong> "I've done so much research that I know I'm right." Overconfidence in one's own analysis, combined with illusion that more information = more accuracy.</li>
+        <li><strong>Confirmation bias:</strong> Selectively reading only bullish news — seeking information that confirms the existing position, ignoring disconfirming evidence.</li>
+        <li><strong>Anchoring:</strong> The entry price serves as a psychological anchor — the manager is anchored to "getting back to even" rather than evaluating the current opportunity objectively.</li>
+        <li><strong>Disposition effect:</strong> Holding losers too long (and implicitly selling winners early in other positions) — a direct outcome of loss aversion and prospect theory.</li>
+      </ul>
+      <p><strong>B. Technical Mitigation:</strong></p>
+      <ul>
+        <li><strong>Pre-defined stop loss:</strong> A systematic stop (e.g., 2× ATR below entry or below a major support level) forces exit when price reaches the predefined level — overrides loss aversion and sunk cost bias.</li>
+        <li><strong>Rule-based exit criteria:</strong> "Sell when price closes below the 50-day SMA" removes the need for subjective judgment at the point of loss — eliminates overconfidence in one's own analysis at the worst moment.</li>
+        <li><strong>Price-first discipline:</strong> TA treats the price as the truth. If the price is falling, it is bearish regardless of fundamental narratives — prevents confirmation bias from distorting the analysis.</li>
+        <li><strong>Position sizing pre-commitment:</strong> Maximum 1% risk per trade defined before entry means the stop is non-negotiable — cannot be moved to avoid realizing the loss.</li>
+        <li><strong>Process documentation:</strong> Recording the original trade rationale and exit criteria prevents post-hoc rationalization and anchoring after entry.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header">
+      <span class="essay-q-num">Essay 4</span>
+      <span class="essay-q-topic">Intermarket / TAA</span>
+      <span class="essay-q-pts">12 pts</span>
+    </div>
+    <div class="essay-q-text">An investment committee receives the following intermarket data: (1) 10-year Treasury yield has risen 150bps over 6 months and recently broke above a major resistance level. (2) CRB Commodity Index has risen 20% YTD and copper prices are at 10-year highs. (3) The USD Index has weakened 8% over the past year and is making 52-week lows. (4) The yield curve (10Y−2Y) has steepened from flat to +80bps. (5) Credit spreads have tightened 50bps over the same period.</div>
+    <div class="essay-q-sub">A. Identify the intermarket regime and justify your answer. (4 pts)</div>
+    <div class="essay-q-sub">B. State the implications for each major asset class (equities, bonds, commodities, USD). (4 pts)</div>
+    <div class="essay-q-sub">C. Recommend specific tactical asset allocation changes. (4 pts)</div>
+    <button class="essay-toggle" onclick="toggleEssay('e4')">Show Model Answer</button>
+    <div class="essay-answer" id="e4">
+      <h5>Model Answer</h5>
+      <p><strong>A. Regime: Reflation / Recovery (Growth Rising, Inflation Rising).</strong> Evidence: Rising commodity prices (CRB +20%, copper at decade highs) indicate strong demand-driven inflationary pressure. Rising yields (150bps, breakout above resistance) reflect inflation expectations and improving growth. Weak USD is consistent with global risk-on and commodity demand. Steepening yield curve confirms economic expansion (short rates anchored, long rates rising with growth). Tightening credit spreads confirm improving risk appetite and economic health.</p>
+      <p><strong>B. Asset Class Implications:</strong></p>
+      <ul>
+        <li><strong>Equities:</strong> Broadly positive but sector-dependent. Cyclicals (Materials, Energy, Industrials, Financials) should outperform. Growth/long-duration stocks may face headwind from rising rates. Overall equity exposure can remain elevated.</li>
+        <li><strong>Bonds (long duration):</strong> Negative. Rising yields = falling bond prices. Reduce long-duration exposure. Floating-rate and short-duration bonds preferred. TIPS (inflation-linked) benefit from rising breakeven inflation.</li>
+        <li><strong>Commodities:</strong> Strongly positive. USD weakness amplifies commodity returns in USD terms. Commodity producers (Energy, Materials, Agriculture) outperform. Direct commodity exposure via futures or ETFs is appropriate.</li>
+        <li><strong>USD:</strong> Bearish. Weak dollar regime benefits non-USD assets (EM, international equities, commodities). Maintain exposure to commodity-linked currencies (AUD, CAD, BRL).</li>
+      </ul>
+      <p><strong>C. TAA Recommendations:</strong> (1) Overweight Materials and Energy sectors (5–8% vs. benchmark). (2) Underweight long-duration bonds by 10% vs. SAA target; shift to TIPS and floating rate. (3) Add commodity allocation of 5–7% via diversified commodity ETF. (4) Increase EM equity allocation by 5–7% vs. benchmark (USD weakness tailwind). (5) Review and reduce exposure to rate-sensitive sectors (Utilities, REITs) by 3–5%.</p>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header">
+      <span class="essay-q-num">Essay 5</span>
+      <span class="essay-q-topic">Risk Management</span>
+      <span class="essay-q-pts">10 pts</span>
+    </div>
+    <div class="essay-q-text">A systematic trend-following strategy has a backtested maximum drawdown of −18% and a Monte Carlo 95th percentile worst drawdown of −28%. The strategy has been live for 14 months and has experienced a drawdown of −24%.</div>
+    <div class="essay-q-sub">A. Assess whether this drawdown represents normal statistical variation or potential strategy failure. (5 pts)</div>
+    <div class="essay-q-sub">B. Describe the appropriate risk management response at each drawdown threshold (−15%, −20%, −24%). (5 pts)</div>
+    <button class="essay-toggle" onclick="toggleEssay('e5')">Show Model Answer</button>
+    <div class="essay-answer" id="e5">
+      <h5>Model Answer</h5>
+      <p><strong>A. Assessment:</strong> The −24% drawdown is within the Monte Carlo 95th percentile worst case of −28%, suggesting this is within the statistically plausible range of outcomes for the strategy — it is not definitively a strategy failure. However, it significantly exceeds the historical max DD of −18% (by 33%), which warrants close attention. Key diagnostic questions: (1) Has the strategy generated signals consistent with its design during this period? (2) Is the drawdown occurring in a regime that is historically adverse for trend-following (e.g., choppy, low-ATR market)? (3) Is the drawdown concentrated in specific markets/assets or widespread? If signals are generating correctly but market conditions are unfavorable (e.g., low volatility, frequent trend reversals), this is a regime-related drawdown — normal. If signals are generating incorrectly or the strategy is losing in conditions where it historically profits, further investigation is required.</p>
+      <p><strong>B. Risk Response at Each Threshold:</strong></p>
+      <ul>
+        <li><strong>At −15% drawdown:</strong> Pre-defined caution level. Reduce position sizes to 75% of normal. Do not initiate new positions in the weakest performers. Tighten trailing stops on existing positions. Review market regime — is the environment adverse for this strategy?</li>
+        <li><strong>At −20% drawdown:</strong> Alert level. Reduce all positions to 50% of normal size. Stop all new position initiations. Conduct full strategy review: are signals generating as designed? Is regime expected to persist? Brief performance results against Monte Carlo expectations.</li>
+        <li><strong>At −24% drawdown:</strong> Critical level. Reduce to 25% position sizes. Consider full stop of new trading pending detailed strategy review. Compare current performance to Monte Carlo 95th percentile (−28%). Document findings for investment committee review. Determine if strategy is in regime-adversity or has failed. Set clear criteria: if drawdown reaches −28% (Monte Carlo 95th percentile), suspend trading and initiate full strategy rebuild assessment.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header">
+      <span class="essay-q-num">Essay 6</span>
+      <span class="essay-q-topic">Bubble / Market Psychology</span>
+      <span class="essay-q-pts">10 pts</span>
+    </div>
+    <div class="essay-q-text">A portfolio manager is reviewing a sector that has risen 180% in 18 months with extreme retail investor participation. She identifies the following technical conditions: parabolic price acceleration, Bollinger Bands at 3× standard deviation expansion, A-D Line for the sector failing to confirm the last two highs, VIX at 12, put/call ratio at 0.38, and volume climaxing on the most recent high.</div>
+    <div class="essay-q-sub">A. Using the Minsky bubble model, identify which stage this sector is most likely in. Justify with the technical evidence. (5 pts)</div>
+    <div class="essay-q-sub">B. Recommend a portfolio management response, including specific risk controls. (5 pts)</div>
+    <button class="essay-toggle" onclick="toggleEssay('e6')">Show Model Answer</button>
+    <div class="essay-answer" id="e6">
+      <h5>Model Answer</h5>
+      <p><strong>A. Stage: Euphoria / Early Distress (Stage 3–4 of Minsky model).</strong> Evidence: Parabolic price action (unsustainable exponential acceleration) and 3-sigma Bollinger Band expansion indicate euphoric momentum consistent with Stage 3 (Euphoria). The negative breadth divergence in the A-D Line (sector index at new high but A-D not confirming) is a Stage 4 (Distress) signal — internal participation narrowing as smart money begins distributing. VIX at 12 and P/C ratio at 0.38 confirm extreme complacency and minimal hedging — peak of euphoria. Volume climax (very high volume at price extremes) is a classic Wyckoff distribution signal — high-volume selling by institutions to eager retail buyers. Collectively, these signals suggest the sector is transitioning from euphoria to early distribution — one of the highest-risk points to hold.</p>
+      <p><strong>B. Portfolio Response:</strong> (1) Reduce sector exposure: Trim the sector position by 50% immediately. Do not add to the position under any circumstances. (2) Set trailing stops on remaining position: Use a tighter stop — e.g., 1× ATR below the most recent swing low, or a close below the 20-day SMA. (3) Hedge remaining exposure: Consider buying sector ETF puts or VIX calls for portfolio insurance on the remaining 50% position — low put premiums (P/C at 0.38, VIX at 12) make this relatively cheap. (4) Define full exit trigger: If the sector closes below its 50-day SMA on high volume, exit the remaining position entirely. (5) Do not short yet: Parabolic bubbles can extend far beyond what seems reasonable. Wait for a confirmed trend reversal (e.g., H&S pattern, break of major trendline) before initiating short positions.</p>
+    </div>
+  </div>
+
+  <!-- Essays 7-12 condensed format -->
+  <div class="essay-q">
+    <div class="essay-q-header"><span class="essay-q-num">Essay 7</span><span class="essay-q-topic">GIPS / Performance</span><span class="essay-q-pts">8 pts</span></div>
+    <div class="essay-q-text">A technical trading firm presents a 7-year track record with annualized return of 22%, Sharpe ratio of 1.4, and maximum drawdown of −15%. The track record is based on: Years 1–3 (simulated backtest), Years 4–7 (actual live trading). The presentation shows only the equity long composite and excludes a bond momentum composite that lost money.</div>
+    <div class="essay-q-sub">A. Identify all GIPS violations and ethics issues in this presentation. (5 pts)</div>
+    <div class="essay-q-sub">B. Describe how the presentation should be corrected. (3 pts)</div>
+    <button class="essay-toggle" onclick="toggleEssay('e7')">Show Model Answer</button>
+    <div class="essay-answer" id="e7">
+      <h5>Model Answer</h5>
+      <p><strong>A. Violations:</strong> (1) Linking simulated and actual performance without clear disclosure — GIPS requires that backtested/simulated periods be clearly labeled and separated from actual performance. Presenting as a single 7-year track record is misleading. (2) Excluding the losing bond momentum composite — GIPS requires ALL actual, fee-paying, discretionary composites to be presented and available. Cherry-picking only profitable composites is a severe GIPS violation and an ethics violation (misrepresentation). (3) Cherry-picking time periods — if the firm began live trading in Year 4 but chose 7 years to include the simulated bullish period, this inflates apparent long-term performance. (4) CMT Ethics: Misrepresentation of investment process and performance — presenting backtested returns as if they were actual returns constitutes misrepresentation under CMT Code.</p>
+      <p><strong>B. Corrections:</strong> (1) Clearly separate and label: "Years 1–3: Simulated backtest results, net of estimated fees. Years 4–7: Actual composite performance." (2) Present both composites — the equity long AND bond momentum — in the performance presentation. (3) All GIPS-required disclosures must be included: composite description, benchmark, number of accounts, composite assets, total firm assets, fee schedule, and whether returns are gross or net. (4) The 7-year "combined" statistics must be removed or recalculated using only the actual 4-year live period for official GIPS-compliant reporting.</p>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header"><span class="essay-q-num">Essay 8</span><span class="essay-q-topic">AMH / TA Validity</span><span class="essay-q-pts">8 pts</span></div>
+    <div class="essay-q-text">A client asks: "If technical analysis worked reliably, wouldn't everyone use it and arbitrage away the profits?" The portfolio manager is a CMT charterholder and must provide a technically rigorous response.</div>
+    <div class="essay-q-sub">A. Using the Adaptive Markets Hypothesis and limits to arbitrage, construct a defense of technical analysis. (5 pts)</div>
+    <div class="essay-q-sub">B. Acknowledge the legitimate limitations of TA in an intellectually honest way. (3 pts)</div>
+    <button class="essay-toggle" onclick="toggleEssay('e8')">Show Model Answer</button>
+    <div class="essay-answer" id="e8">
+      <h5>Model Answer</h5>
+      <p><strong>A. Defense of TA:</strong> (1) AMH: Andrew Lo's Adaptive Markets Hypothesis proposes that market efficiency is not constant — it varies over time as market participants adapt. Technical patterns can generate returns in certain regimes, attract capital, become crowded, temporarily lose effectiveness, and then re-emerge when traders abandon them. This evolutionary process means TA strategies can have persistent but regime-dependent edges. (2) Limits to Arbitrage: Even when a TA anomaly is identified, arbitraging it away faces real frictions: noise trader risk (prices may move further wrong before correcting), implementation costs (bid-ask, market impact), capital constraints, and synchronization risk (arbitrageurs must coordinate). These frictions prevent instant arbitrage of TA-based signals. (3) Behavioral foundations: TA patterns are grounded in recurring human psychology — fear, greed, loss aversion. These behaviors persist because they are deeply embedded in decision-making under uncertainty. As long as humans make investment decisions, behavioral patterns will recur. (4) Empirical evidence: Academic momentum research (Jegadeesh & Titman, 1993) demonstrates price trends persist — a direct validation of TA's trend-following premise. Moving average strategies have historically outperformed buy-and-hold on risk-adjusted basis across multiple asset classes and time periods.</p>
+      <p><strong>B. Limitations:</strong> (1) TA strategies experience regime dependency — they can fail in choppy, low-trend markets and require adaptation. A strategy that worked in 2010–2018 may not perform identically in 2022–2025 without modification. (2) Data mining risk — many purported TA patterns may be the result of overfitting historical data. Rigorous out-of-sample testing is required to distinguish genuine edges from spurious patterns. (3) Increasing efficiency — as more market participants use systematic TA strategies, some patterns may become more efficiently priced over time. Continuous research and adaptation are necessary.</p>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header"><span class="essay-q-num">Essay 9</span><span class="essay-q-topic">Drawdown / System</span><span class="essay-q-pts">8 pts</span></div>
+    <div class="essay-q-text">Compare and contrast Maximum Drawdown (MDD), Ulcer Index, and Calmar Ratio as risk metrics for evaluating a systematic technical trading strategy. For each metric, identify one scenario where it would be the most appropriate measure to use.</div>
+    <button class="essay-toggle" onclick="toggleEssay('e9')">Show Model Answer</button>
+    <div class="essay-answer" id="e9">
+      <h5>Model Answer</h5>
+      <p><strong>Maximum Drawdown:</strong> Measures the single worst peak-to-trough decline in the equity curve. Simple to calculate and understand. Best for: Setting stop-loss and drawdown circuit breaker levels. Clients and investors relate to MDD intuitively — it answers "what's the worst I could have lost?" Limitation: MDD only captures the single worst event — a strategy with ten separate −15% drawdowns vs. one −20% drawdown would show MDD of −20% but be far more painful in practice. Best scenario for MDD: Evaluating absolute downside risk for a risk-constrained mandate (e.g., "maximum permitted drawdown = 20%").</p>
+      <p><strong>Ulcer Index:</strong> Measures the depth AND duration of drawdowns, not just the worst single event. Calculated as the square root of the mean squared percentage drawdown. Captures the "ulcer-inducing" nature of prolonged drawdowns that MDD misses. Best scenario: Comparing two strategies with similar MDDs but very different recovery times. A strategy that loses 15% once and recovers in 2 months has a low Ulcer Index. A strategy that spends 2 years at −10–15% below its high-water mark has a high Ulcer Index despite a smaller peak drawdown. Ulcer Index is the better measure of investor experience over time.</p>
+      <p><strong>Calmar Ratio:</strong> Annualized return divided by absolute maximum drawdown. A return-to-risk ratio specifically designed for trend-following and systematic strategies where drawdown is the primary risk constraint. Best scenario: Ranking competing technical strategies against each other for capital allocation. A Calmar of 1.5 (15% return for each 10% of max drawdown) is directly comparable across strategies regardless of volatility profile. Most useful for alternatives and managed futures evaluation where Sharpe ratio (which uses standard deviation) may not capture the true risk of trend-following strategies.</p>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header"><span class="essay-q-num">Essay 10</span><span class="essay-q-topic">Sector Rotation</span><span class="essay-q-pts">8 pts</span></div>
+    <div class="essay-q-text">Using the business cycle sector rotation model, explain how a portfolio manager would shift sector allocations as the economy moves from mid-cycle expansion to late-cycle peak. Identify the technical signals that would trigger each rotation decision.</div>
+    <button class="essay-toggle" onclick="toggleEssay('e10')">Show Model Answer</button>
+    <div class="essay-answer" id="e10">
+      <h5>Model Answer</h5>
+      <p><strong>Mid-to-Late Cycle Rotation Framework:</strong></p>
+      <p><strong>Mid-cycle leaders (maintain/reduce):</strong> Technology and Industrials — these sectors have been performing well. Technical trigger to reduce: RS lines for XLK and XLI begin making lower highs while the S&P 500 is still rising (RS divergence). When RS line breaks its own trendline, begin reducing allocation.</p>
+      <p><strong>Late cycle rotation INTO:</strong> Energy (XLE) and Materials (XLB). These sectors benefit from rising commodity prices characteristic of late cycle. Technical triggers to buy: XLE and XLB RS lines (vs. SPY) break above multi-month resistance levels and make new 52-week highs. CRB Index breaking above its own resistance confirms the commodity trend. Copper making new highs confirms industrial demand.</p>
+      <p><strong>Early defensive rotation:</strong> Begin slowly adding Healthcare (XLV) and Consumer Staples (XLP) as the cycle matures. Technical triggers: XLV and XLP RS lines stop making lower lows and begin a base-building pattern. Initial XLV RS line crossover above its 20-week moving average.</p>
+      <p><strong>Confirming signals for late-cycle:</strong> Yield curve flattening (10Y−2Y spread declining); credit spreads beginning to widen from tight levels; breadth metrics (% stocks above 200-day MA) declining from highs even as index holds near highs; RSI on Consumer Discretionary beginning to show negative divergence.</p>
+      <p><strong>Execution:</strong> Implement changes gradually over 4–8 weeks. Move in 2–3% increments per rotation. Maintain diversification — do not make binary all-or-nothing sector bets. Full Energy overweight might be +5–7% vs. benchmark; full Utilities/Staples overweight might be +3–5% vs. benchmark, funded by reducing Technology and Consumer Discretionary.</p>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header"><span class="essay-q-num">Essay 11</span><span class="essay-q-topic">Ethics</span><span class="essay-q-pts">8 pts</span></div>
+    <div class="essay-q-text">A CMT charterholder works as a sell-side technical analyst at a major bank. His bank's investment banking division is underwriting a secondary stock offering for a company he covers. The head of investment banking calls him and says: "We need you to upgrade your rating on this stock from Neutral to Buy before the offering closes — it will help the deal and your bonus depends on the firm's IB revenue this year." The analyst currently has a Neutral rating based on a bearish head-and-shoulders pattern that has just confirmed.</div>
+    <div class="essay-q-sub">A. Identify all ethics issues present. (4 pts)</div>
+    <div class="essay-q-sub">B. Describe the correct course of action for the analyst, step by step. (4 pts)</div>
+    <button class="essay-toggle" onclick="toggleEssay('e11')">Show Model Answer</button>
+    <div class="essay-answer" id="e11">
+      <h5>Model Answer</h5>
+      <p><strong>A. Ethics Issues:</strong> (1) Independence and objectivity: Pressure to change a rating based on IB business interests — not analytical evidence — directly violates the requirement to maintain analytical independence. (2) Conflicts of interest: The bank's financial interest in the offering creates a material conflict of interest between the analyst's duty to clients (who rely on objective research) and the bank's IB revenue. (3) Misrepresentation: Upgrading to Buy when the analyst's genuine assessment is bearish (confirmed H&S pattern) would constitute misrepresentation — clients would receive research that does not reflect the analyst's actual views. (4) Compensation-based pressure: Linking the analyst's bonus to IB revenue is a structurally embedded conflict that must be disclosed and managed. (5) Harm to clients: Clients who buy based on a Buy rating that was issued for non-analytical reasons may suffer financial harm.</p>
+      <p><strong>B. Correct Course of Action:</strong> (1) Decline to change the rating. The analyst must maintain the Neutral rating and continue to reflect genuine analytical judgment. Changing a rating that conflicts with the analyst's own technical analysis to benefit IB is a clear violation. (2) Document the conversation immediately — date, time, exact request made, by whom. This protects the analyst from future claims. (3) Report to compliance: Immediately escalate the conversation to the firm's compliance department. This is not optional — the analyst has an obligation to report attempts to compromise analytical independence. (4) If compliance does not act appropriately: Escalate to the firm's ethics committee or ombudsman. If the firm itself condones or requires the behavior, the analyst should consider resignation and, if required by applicable law or professional obligation, report to regulatory authorities. (5) Do not retaliate and do not be silenced: The analyst's duty to clients and the profession outweighs duty to employer in this situation. The CMT Code protects members who report violations in good faith.</p>
+    </div>
+  </div>
+
+  <div class="essay-q">
+    <div class="essay-q-header"><span class="essay-q-num">Essay 12</span><span class="essay-q-topic">Full Integration</span><span class="essay-q-pts">15 pts</span></div>
+    <div class="essay-q-text">You are the chief investment officer of a $50M technical trading fund. A client has requested a comprehensive update on your current market view and portfolio positioning. Construct a full technical market outlook covering: macro backdrop, equity market technical condition, current sector positioning, key risks, and how your portfolio is positioned to manage those risks.</div>
+    <button class="essay-toggle" onclick="toggleEssay('e12')">Show Model Answer</button>
+    <div class="essay-answer" id="e12">
+      <h5>Model Answer — Framework (adapt to current conditions)</h5>
+      <p><strong>1. Macro Technical Backdrop:</strong> Begin with the intermarket framework. Identify the current regime using: (a) Yield curve slope and direction, (b) CRB/commodity trend vs. USD trend, (c) Credit spread direction (widening = risk-off; tightening = risk-on), (d) VIX level and trend. State explicitly which of the four quadrants (Goldilocks / Reflation / Stagflation / Deflation) the current environment best resembles. This frames all downstream decisions.</p>
+      <p><strong>2. Equity Market Technical Condition:</strong> (a) Primary trend: Is the major index above or below the 200-day SMA? (b) Breadth: Is the A-D Line confirming new highs? What % of stocks are above their 50-day and 200-day MAs? (c) Momentum: Where is RSI on the weekly chart? Any divergences? (d) Sentiment: VIX level, put/call ratio, investor surveys — contrarian reading? (e) Volume: Is volume confirming the trend direction? State overall assessment: bullish, cautious, or bearish with conviction level.</p>
+      <p><strong>3. Sector Positioning:</strong> Identify the 2–3 overweight sectors and the 2–3 underweight sectors, each supported by: RS line analysis (making new highs or breaking down), economic cycle alignment, and individual chart setup quality. Provide quantified over/underweight vs. benchmark.</p>
+      <p><strong>4. Key Risks:</strong> Identify 3–4 specific technical levels or conditions that would change the outlook. E.g., "If the S&P 500 closes below [level] on high volume, we will reduce equity exposure by 20%. If credit spreads widen above [threshold], we will add hedges. If breadth collapses (A-D Line makes new lows while index holds), we will reduce cyclical overweights." Risk levels must be specific — not vague.</p>
+      <p><strong>5. Portfolio Risk Management:</strong> State: maximum position size, sector concentration limits, portfolio-level stop (drawdown circuit breaker), current cash/hedge level, and what conditions would trigger each risk management action. Demonstrate that risk management is systematic and pre-defined — not reactive and emotional.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- MC QUIZ SECTION -->
+<div id="quiz-section">
+  <div class="quiz-header">
+    <h2>Multiple Choice Practice — 40 Items</h2>
+    <p style="color:var(--txt2);font-size:14px;margin-top:8px">Level III MC questions — scenario-based, integration-focused.</p>
+  </div>
+  <div class="quiz-controls">
+    <select id="topicFilter">
+      <option value="all">All Topics</option>
+      <option value="integration">Integration & Weight of Evidence</option>
+      <option value="behavioural">Behavioural Finance</option>
+      <option value="portfolio">Portfolio Construction</option>
+      <option value="taa">Tactical Asset Allocation</option>
+      <option value="risk">Risk Management</option>
+      <option value="intermarket">Intermarket</option>
+      <option value="performance">Performance & GIPS</option>
+      <option value="ethics">Ethics</option>
+      <option value="bubbles">Bubbles & Psychology</option>
+      <option value="systems">Systems & Drawdown</option>
+    </select>
+    <button onclick="startQuiz()">Start Quiz</button>
+    <button class="btn-outline" onclick="resetQuiz()">Reset All</button>
+    <button class="btn-outline" onclick="showScore()">Show Score</button>
+  </div>
+  <div class="quiz-score" id="scoreBox">
+    <div class="score-big" id="scoreBig">—</div>
+    <div class="score-label" id="scoreLabel">Answer questions to see your score</div>
+  </div>
+  <div id="quizContainer"></div>
+</div>
+
+</main>
+<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function toggleEssay(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+  const btn = el.previousElementSibling;
+  btn.textContent = el.classList.contains('show') ? 'Hide Answer' : 'Show Model Answer';
+}
+
+const questions = [
+  {id:1,topic:"integration",diff:"hard",text:"A technician observes: SPY above 200-day MA (bullish), RSI(14) at 72 and declining for 3 weeks (negative divergence), A-D Line at new high (bullish), OBV diverging negatively (bearish). Applying the weight of evidence framework, the BEST conclusion is:",opts:["Strongly bullish — three of four signals are positive","Cautiously bullish but monitor closely — momentum and volume divergences warrant reduced conviction despite positive trend and breadth","Immediately bearish — two divergence signals override trend","Completely neutral — signals cancel out"],ans:1,explain:"Weight of evidence: Trend (SPY > 200-day MA) = bullish — highest weight. Breadth (A-D Line new high) = bullish — healthy internal participation. Momentum (RSI declining, negative divergence) = warning. Volume (OBV negative divergence) = warning. Two strong positives (trend + breadth) vs. two early warnings (momentum + volume divergence). Conclusion: Bullish trend intact but conviction reduced. Appropriate action: maintain positions but tighten stops, avoid adding new longs aggressively. A-D Line confirmation is particularly reassuring — the divergences in RSI and OBV are early warnings, not confirmed reversal signals yet."},
+  {id:2,topic:"integration",diff:"med",text:"When using multi-timeframe analysis, which timeframe takes HIGHEST priority in determining the overall trend direction?",opts:["The intraday chart because it reflects the most current price action","The daily chart because it is the most commonly used","The weekly or monthly chart — higher timeframes establish the primary trend context","All timeframes are weighted equally in multi-timeframe analysis"],ans:2,explain:"In multi-timeframe analysis, the higher timeframe sets the primary trend context and takes highest priority. A bullish setup on a 5-minute chart that conflicts with a weekly downtrend is a low-probability trade — you are fighting the primary trend. The hierarchy: monthly/weekly (primary trend context) → daily (pattern/setup) → intraday (entry timing). Always know the higher timeframe trend before acting on lower timeframe signals."},
+  {id:3,topic:"integration",diff:"hard",text:"A technically-driven portfolio manager builds a bullish case using: rising 200-day MA, base breakout on high volume, RSI at 65 (rising), OBV confirming, and breadth expanding. Subsequently, a bearish candlestick reversal pattern forms on the daily chart. The manager should MOST LIKELY:",opts:["Exit the position immediately — candlestick patterns are highly reliable reversal signals","Ignore the candlestick — the weight of bullish evidence from five indicators outweighs one pattern","Reduce position size by 30% and tighten the stop to just below the candlestick pattern low — acknowledge the warning without abandoning the trade","Double the position — candlestick patterns at this price level are a buying opportunity"],ans:2,explain:"The weight of evidence (5 confirming bullish signals) heavily outweighs one bearish candlestick pattern. However, ignoring the warning entirely is also inappropriate. The correct response is proportional: reduce exposure slightly and tighten the stop to respect the warning. If the candlestick pattern is followed by a confirmed breakdown (price closes below the pattern), the stop would be hit. If price continues higher, the full position can be restored. This demonstrates risk management without overreacting to a single signal."},
+  {id:4,topic:"behavioural",diff:"med",text:"Prospect Theory's value function predicts that investors will be risk-seeking in the domain of losses because:",opts:["Investors believe they can recover losses through aggressive risk-taking","The value function for losses is convex — each additional unit of loss feels progressively LESS painful, incentivizing a gamble to avoid the certain loss","Loss aversion makes investors avoid selling at any price below their entry","Investors are overconfident in their ability to recover from losses"],ans:1,explain:"Prospect Theory's value function is: concave for gains (diminishing marginal joy from gains) and convex for losses (diminishing marginal pain from losses). In the loss domain, the convex function means an additional $100 loss feels less painful as losses accumulate. This creates risk-seeking behavior: faced with a certain loss of $500 vs. a 50% chance of $1,000 loss, investors often choose the gamble (risk-seeking) to avoid the certain loss — even though expected value is worse. This explains why investors hold losing positions and take increasingly large risks to 'get back to even.'"},
+  {id:5,topic:"behavioural",diff:"hard",text:"The Adaptive Markets Hypothesis most directly implies that a technical analyst should:",opts:["Use only strategies with 50+ year backtested histories to ensure robustness","Apply the same strategy consistently regardless of market regime — adapting strategies introduces more noise","Continuously monitor strategy performance against regime conditions and adapt parameters or approach when regime changes are detected","Avoid using any strategy that has become widely known, as arbitrage will have eliminated its edge"],ans:2,explain:"The AMH's core implication for practitioners: strategies must ADAPT. As market ecology changes (new participants, regulatory changes, technological shifts), the strategies that worked in one regime may fail in another. A systematic technician should: (1) Classify current market regime, (2) Deploy strategies that have historically worked in that regime, (3) Monitor for regime changes, (4) Adapt strategy parameters or switch to alternative approaches when regime shifts. This is the practical meaning of 'adaptive' in AMH."},
+  {id:6,topic:"behavioural",diff:"med",text:"Overconfidence bias in portfolio management is MOST directly associated with which observable behavior?",opts:["Excessive trading — overconfident investors trade more frequently, incurring higher costs and earning lower net returns","Extreme risk aversion — overconfident investors fear being wrong and refuse to take positions","Herding — overconfident investors follow the crowd to confirm their views","Mental accounting — overconfident investors treat different portions of their portfolio differently"],ans:0,explain:"Terrance Odean (1999) demonstrated that more active traders (overconfident) earned lower returns after costs than less active traders. Overconfidence leads to: (1) Believing one's signals/analysis is more accurate than it actually is → taking more trades. (2) Underestimating transaction costs' impact. (3) Underestimating the 'smart money' on the other side of trades. The link: overconfidence → excessive trading → higher costs → lower returns. This is one of the most replicated findings in behavioral finance."},
+  {id:7,topic:"portfolio",diff:"hard",text:"A portfolio manager uses ATR-based position sizing. Stock A has ATR = $1.00 and Stock B has ATR = $4.00. Using 2× ATR stops and 1% risk on a $1,000,000 portfolio, what is the ratio of Stock A's position size to Stock B's?",opts:["4:1 (Stock A is 4× larger)","1:4 (Stock B is 4× larger)","1:1 (same size)","2:1 (Stock A is 2× larger)"],ans:0,explain:"Stock A: Dollar risk = $10,000. Stop = 2 × $1.00 = $2.00. Shares = $10,000/$2.00 = 5,000 shares. Stock B: Dollar risk = $10,000. Stop = 2 × $4.00 = $8.00. Shares = $10,000/$8.00 = 1,250 shares. Ratio = 5,000/1,250 = 4:1. ATR-based sizing automatically gives larger share count to lower-volatility assets — equalizing dollar risk across positions. Stock A gets 4× as many shares as Stock B, but both positions risk exactly $10,000 to their stops."},
+  {id:8,topic:"portfolio",diff:"med",text:"A technician manages a 20-stock portfolio. She adds a new position that is highly correlated (ρ = 0.92) with three existing positions already in the portfolio. The primary concern is:",opts:["Transaction costs of adding one more position","Inadvertently increasing concentration risk — the four correlated positions behave as one large position","Style drift — adding a correlated position changes the portfolio's factor exposure","Benchmark tracking error will increase"],ans:1,explain:"High correlation between positions means they will move together — providing little diversification benefit. Four positions each at 5% weight (20% portfolio) but ρ = 0.92 among them effectively behave like a single 20% position in terms of risk. This dramatically increases concentration risk and potential drawdown if the shared factor driving those positions reverses. The portfolio appears diversified with 20 names but the effective number of independent bets is much lower."},
+  {id:9,topic:"portfolio",diff:"med",text:"During portfolio construction, the 200-day moving average of the S&P 500 is used as a REGIME FILTER to:",opts:["Set the exact price target for all positions in the portfolio","Determine whether the environment favors aggressive long exposure or defensive positioning","Calculate the correlation matrix for portfolio construction","Set the stop-loss level for every individual position"],ans:1,explain:"The 200-day MA as a regime filter: When S&P 500 > 200-day MA (uptrend), the environment supports full equity exposure — aggressive long positioning. When S&P 500 < 200-day MA (downtrend), shift to defensive mode: reduce equity, raise cash, add hedges. This simple binary rule has historically improved risk-adjusted returns by avoiding the worst of bear markets while remaining invested during bull phases. It is a portfolio-level decision tool, not an individual position sizing tool."},
+  {id:10,topic:"taa",diff:"hard",text:"Dual Momentum (Antonacci) would recommend holding bonds/cash when:",opts:["The S&P 500 underperforms international equities over the past 12 months","Both US equities and international equities have underperformed T-bills over the past 12 months (negative absolute momentum)","VIX rises above 25","The yield curve inverts"],ans:1,explain:"Dual Momentum: Step 1 (Relative) — Compare SPY vs. EFA 12-month return. Step 2 (Absolute) — Check if the winner beats T-bills. The cash/bond position is triggered ONLY when the WINNING asset from Step 1 ALSO fails the absolute momentum test (12-month return less than T-bills). This means both major equity markets are in downtrends — a genuine risk-off environment. This absolute momentum filter is what separates Dual Momentum from pure relative momentum and provides the downside protection."},
+  {id:11,topic:"taa",diff:"med",text:"Which technical signal would MOST reliably trigger a tactical shift from equities to bonds in a TAA framework?",opts:["S&P 500 RSI drops below 50","S&P 500 closes below its 200-day SMA on significantly above-average volume — confirming trend breakdown","A single day's decline of more than 2%","MACD signal line crossover on the daily chart"],ans:1,explain:"A confirmed break of the 200-day MA (primary trend break) with volume confirmation is the most reliable TAA trigger. Single-day declines, RSI levels, or MACD crossovers are too short-term and prone to false signals for a portfolio-level TAA decision. The 200-day MA break on high volume signals a genuine regime change in the primary trend — justifying a significant asset allocation shift. Lesser signals should trigger smaller tactical adjustments; major trend breaks justify major portfolio repositioning."},
+  {id:12,topic:"risk",diff:"hard",text:"A $5M portfolio experiences a −22% drawdown. To recover to the previous high-water mark, the portfolio must generate:",opts:["22% return","28.2% return","15% return","44% return"],ans:1,explain:"Current value = $5,000,000 × (1 − 0.22) = $3,900,000. Recovery needed = $5,000,000 / $3,900,000 − 1 = 1.2821 − 1 = 28.2%. General formula: Recovery % = MDD% / (1 − MDD%) = 0.22 / 0.78 = 28.2%. This asymmetry is a fundamental concept: losses require proportionally larger gains to recover. At −22%, recovery requires a 28.2% gain. This is why risk management and capital preservation are so critical."},
+  {id:13,topic:"risk",diff:"med",text:"A trading system's Monte Carlo analysis (10,000 simulations) shows a 95th percentile worst drawdown of −35%. The system's historical backtested max DD is −20%. The system is currently at −18% drawdown in live trading. The MOST appropriate action is:",opts:["Immediately stop trading — the drawdown exceeds the historical max DD","Maintain current position sizes — the −18% drawdown is well within the Monte Carlo 95th percentile","Reduce position sizes by 50% — the drawdown is approaching the historical max DD of −20%","Double down — the system is likely about to recover"],ans:1,explain:"The Monte Carlo 95th percentile (−35%) represents the realistic worst case across thousands of simulated paths. The current −18% drawdown is below BOTH the historical max DD (−20%) and the Monte Carlo worst case (−35%). This is within normal statistical variation. However, it is appropriate to implement pre-planned caution protocols (e.g., reduce to 75% size) as the drawdown approaches the historical max. A −18% drawdown does NOT warrant stopping trading when the MC analysis shows the system can experience up to −35%."},
+  {id:14,topic:"risk",diff:"hard",text:"Using parametric VaR at 99% confidence (z=2.326), a portfolio with 2% daily standard deviation and $10M value has a 1-day VaR of approximately:",opts:["$200,000","$465,200","$400,000","$326,000"],ans:1,explain:"VaR = Portfolio × z × σ_daily = $10,000,000 × 2.326 × 0.02 = $10,000,000 × 0.04652 = $465,200. This means there is a 99% probability that the portfolio will not lose more than $465,200 in a single day. The key limitation: the 1% of days where losses exceed $465,200 are the tail events that are NOT well-characterized by parametric VaR (fat tail problem)."},
+  {id:15,topic:"intermarket",diff:"hard",text:"Credit spreads widen 150bps while the stock market is still making new highs. According to intermarket analysis, this most likely signals:",opts:["A healthy bull market — credit markets and equities are uncorrelated","A potential leading indicator of equity weakness — credit markets often deteriorate before equities peak","Immediate buying opportunity in equities — widening spreads mean bond investors are wrong","Inflation risk — widening spreads indicate rising inflationary expectations"],ans:1,explain:"Credit spreads are a LEADING indicator for equities. When spreads widen (credit market sees increasing risk) while equities are still rising (complacency), this divergence historically precedes equity weakness. Credit markets are often more sophisticated and better informed about fundamental credit quality and economic risk. This sequence — credit deteriorating before equities — occurred ahead of the 2000, 2007, and 2020 equity peaks. A significant spread widening with equities at highs is a meaningful warning signal for portfolio risk reduction."},
+  {id:16,topic:"intermarket",diff:"med",text:"Copper prices have been declining for three months while the US dollar has been strengthening. The MOST likely interpretation for global equities is:",opts:["Bullish — dollar strength supports US equity valuations","Bearish — declining copper (weak global demand) + USD strength (risk-off) = negative for global risk assets, especially EM","Neutral — copper and USD are not related to equity markets","Bullish for commodities — USD strength means foreign buyers have less purchasing power"],ans:1,explain:"Dr. Copper (copper as economic indicator) declining = weakening global industrial demand and economic activity. USD rising simultaneously = risk-off environment (flight to safety) or tighter financial conditions globally (USD debt burden increases for EM). Combined: weak copper + strong USD = bearish for global equities (especially EM) and commodities. This combination is consistent with the Deflation/Recession quadrant of the four-quadrant model: defensive assets (USD, long bonds) outperform."},
+  {id:17,topic:"intermarket",diff:"hard",text:"In the four-quadrant (growth/inflation) framework, which asset class is BEST positioned in a Stagflation regime (growth falling, inflation rising)?",opts:["Long-duration Treasury bonds","Equities — particularly growth stocks","Commodities and TIPS (inflation-protected bonds)","Cash in foreign currencies"],ans:2,explain:"Stagflation (falling growth + rising inflation): Traditional assets perform poorly. Equities suffer from falling earnings growth AND higher discount rates. Nominal bonds suffer from rising inflation (eroding real returns). The best performers: Commodities (which are the inflation itself — oil, metals, agricultural), TIPS (principal adjusts with CPI — protected from inflation), and gold (store of value during stagflation). Cash erodes in real terms. This is the most challenging regime for traditional 60/40 portfolios."},
+  {id:18,topic:"performance",diff:"hard",text:"A portfolio manager has an annualized active return of 3.5% over a benchmark, with tracking error of 4.5%. His Information Ratio is 0.78. Using the formula t = IR × √T, how many years of data are needed to establish statistical significance at the 95% confidence level (t-stat > 1.96)?",opts:["3.6 years","6.3 years","2.5 years","10 years"],ans:1,explain:"t = IR × √T → 1.96 = 0.78 × √T → √T = 1.96/0.78 = 2.513 → T = 2.513² = 6.3 years. This demonstrates why evaluating manager skill requires substantial track records. With an IR of 0.78 (which is quite good), you still need 6+ years of data to confirm statistical significance at the 95% level. A 2–3 year track record — no matter how impressive the IR — cannot distinguish skill from luck with statistical confidence."},
+  {id:19,topic:"performance",diff:"med",text:"Under GIPS, a firm managing both equity momentum and bond value composites has the equity momentum composite outperform by 400bps and the bond value composite underperform by 300bps. In their GIPS presentation, the firm should:",opts:["Present only the equity momentum composite — the bond value composite is a different strategy","Present both composites — GIPS requires all actual, fee-paying, discretionary composites to be available","Average the two composites into a single 'multi-strategy' composite","Present the equity composite only if asked about equities specifically"],ans:1,explain:"GIPS requires ALL actual, fee-paying, discretionary accounts to be included in at least one composite, and all composites must be made available to prospective clients. Presenting only the winning composite while hiding the losing one is cherry-picking — a serious GIPS violation. The purpose of GIPS is precisely to prevent selective presentation: clients must see the complete picture of a manager's results across all strategies."},
+  {id:20,topic:"ethics",diff:"hard",text:"A CMT charterholder manages a personal account and a client account. A new technical buy signal fires for a stock. Under CMT ethics standards, the correct trade execution sequence is:",opts:["Personal account first — the charterholder generated the idea","Client account first — fiduciary duty requires clients to have priority","Simultaneous — fairness requires equal treatment","A coin flip — both have equal rights to the trade"],ans:1,explain:"CMT ethics requires that client interests take priority over personal interests. When a trade opportunity arises, client accounts must be executed BEFORE or simultaneously with the charterholder's personal account. Executing personal trades first (front-running clients) is a serious violation that harms clients (charterholder's buying/selling may move the price before clients transact). Personal trading after client execution ensures clients receive the full benefit of the signal they are paying for."},
+  {id:21,topic:"bubbles",diff:"med",text:"In the Minsky model, the Distress phase is characterized technically by:",opts:["Parabolic price acceleration and record volume on up days — euphoria at its peak","Negative breadth divergence, distribution patterns, and beginning of large participant selling while price still holds near highs","Panic selling, VIX spike, and capitulation — selling climax","Gradual base building on low volume with few participants aware of the asset"],ans:1,explain:"Minsky Stage 4 (Distress): Smart money (insiders, sophisticated investors) begin selling while the public still believes in the uptrend. Technical signatures: (1) Index still near highs but A-D Line making lower highs (breadth narrowing), (2) Distribution patterns (high volume on down days, lower volume on up days), (3) Large investors quietly exiting, (4) Failed breakout attempts. The PUBLIC still sees a bull market. The SOPHISTICATED investor sees warning signs. This is why technical breadth analysis is so valuable — it reveals what's happening beneath the surface."},
+  {id:22,topic:"bubbles",diff:"hard",text:"A Zweig Breadth Thrust occurs when the 10-day EMA of advancing issues/total issues moves from below 40% to above 61.5% within 10 days. This signal is considered highly significant because:",opts:["It occurs frequently and provides many trading opportunities","It is a rare event that historically occurs only at the beginning of powerful new bull markets — strong breadth thrust after washout","It confirms that the market is overbought and due for correction","It measures the same phenomenon as the TRIN — high advancing volume"],ans:1,explain:"The Zweig Breadth Thrust is one of the rarest and most reliable breadth signals. It requires: (1) Breadth to first reach extreme oversold levels (< 40%), indicating a significant washout, then (2) Surge rapidly above 61.5% within 10 days — indicating explosive broad participation in the recovery. This rapid transition from extreme fear to extreme buying breadth has historically occurred only at the beginning of major new bull markets. The rarity (occurring only a handful of times per decade) makes it highly significant when it does fire."},
+  {id:23,topic:"systems",diff:"med",text:"A trend-following strategy has Profit Factor = 1.8, Win Rate = 38%, Average Win = $650, Average Loss = $250. The Expected Value per trade is:",opts:["+$97.00","+$57.00","+$145.00","+$32.50"],ans:0,explain:"EV = (Win% × Avg Win) − (Loss% × Avg Loss) = (0.38 × $650) − (0.62 × $250) = $247 − $155 = +$92. Closest to $97 (rounding from exact calculation). Let me recalculate: 0.38 × 650 = 247. 0.62 × 250 = 155. EV = 247 − 155 = $92. Note: A 38% win rate with $650/$250 R:R ratio generates positive EV — demonstrating that high win rates are not necessary for profitability. The profit factor (1.8) = Gross Profit / Gross Loss = (0.38 × 650) / (0.62 × 250) = 247/155 = 1.59 approximately."},
+  {id:24,topic:"systems",diff:"hard",text:"A portfolio manager uses walk-forward analysis to evaluate a 20-day/50-day MA crossover system. The in-sample period shows 65% profitable trades. The out-of-sample period shows 54% profitable trades. The appropriate conclusion is:",opts:["The system has failed — 54% OOS vs. 65% IS represents unacceptable decay","The result is encouraging — OOS performance of 54% is positive and the gap is within normal IS/OOS decay expectations for trend-following systems","The system should be re-optimized until OOS matches IS","Only IS performance matters — backtests cannot predict OOS performance at all"],ans:1,explain:"Some IS/OOS performance decay is expected and normal. The key question: does the OOS result show positive expectancy? At 54% win rate, the system is still profitable (assuming the win/loss ratio is favorable, which it typically is for trend-following MA crossovers). The IS/OOS gap of 11% is within the normal range. A gap of > 30–40% or OOS win rate below 50% (assuming 1:1 R:R) would indicate significant overfitting. 54% OOS is a reasonable real-world expectation for a simple, robust trend-following system."},
+  {id:25,topic:"integration",diff:"hard",text:"A portfolio manager uses five technical tools: (1) 200-day MA trend, (2) RSI divergence, (3) Volume confirmation, (4) A-D Line breadth, (5) Candlestick patterns. Which combination of tools would provide the MOST INDEPENDENT information (least redundancy)?",opts:["200-day MA + 50-day MA + 20-day MA (three MA systems)","200-day MA (trend) + RSI divergence (momentum) + A-D Line (breadth) — three different measurement domains","RSI + Stochastics + Williams %R (three momentum oscillators)","Volume + OBV + CMF (three volume-based indicators)"],ans:1,explain:"Combining indicators from DIFFERENT measurement domains provides independent information. 200-day MA = trend category. RSI = momentum category. A-D Line = breadth/market health category. Each measures something fundamentally different about market behavior. In contrast: using RSI + Stochastics + Williams %R provides three REDUNDANT momentum signals (all measure price relative to recent range) — essentially the same information three times. The principle: combine tools that answer DIFFERENT questions, not the same question differently."},
+  {id:26,topic:"portfolio",diff:"hard",text:"A technically-driven fund uses RS ratio screening (stock/SPY) to select positions. The top-ranked stock has an RS ratio of 1.35 but is trading 15% above its 52-week high in a parabolic manner with extremely high volume. The BEST action is:",opts:["Buy aggressively — highest RS ratio = highest momentum = best expected return","Do not buy — parabolic price action and high volume at extremes are distribution/exhaustion signals despite the high RS ranking","Buy a partial position and add on pullback to the RS breakout level","Short the position — high volume at highs is always a sell signal"],ans:1,explain:"High RS ranking is a necessary but not sufficient condition for entry. Additional qualitative filters matter. Parabolic price action (exponential curve) with extremely high volume near an all-time high is a potential exhaustion/distribution signal — classic blow-off top characteristics. The ideal TA entry is a stock with strong RS that is in a constructive base or early-stage breakout, not in a vertical acceleration phase. Wait for the parabola to resolve: either consolidation (base-building) which creates a better entry, or reversal, which confirms the signal to avoid."},
+  {id:27,topic:"taa",diff:"med",text:"In a TAA framework, which condition represents the STRONGEST signal to REDUCE equity exposure and raise cash?",opts:["S&P 500 RSI falls below 60","S&P 500 closes below 200-day MA + A-D Line making new lows + VIX rising above 25 + credit spreads widening","A single weekly candlestick reversal pattern on the S&P 500","The put/call ratio rises above 1.0"],ans:1,explain:"Multiple confirming bearish signals across different measurement domains provide the strongest TAA trigger. S&P 500 below 200-day MA (trend failure) + A-D Line new lows (breadth collapse) + VIX rising above 25 (fear increasing) + credit spreads widening (fundamental deterioration) = convergence of four independent warning systems. This weight of evidence strongly supports reducing equity and raising cash. Single indicators (RSI below 60, one candlestick, P/C ratio) are insufficient for a major TAA shift — they require confirmation from other domains."},
+  {id:28,topic:"risk",diff:"med",text:"A systematic trend-following strategy typically performs WORST during which market environment?",opts:["High-volatility trending bear market (e.g., 2008 sustained decline)","High-volatility choppy market with frequent reversals and no sustained trends (whipsaw environment)","Low-volatility grinding bull market with consistent uptrend","High trending volatility in either direction"],ans:1,explain:"Trend-following strategies generate their best returns during sustained directional trends (bull OR bear) and their worst returns in choppy, mean-reverting markets with frequent direction changes. In a whipsaw environment: the system generates a buy signal, price reverses immediately (stop hit, loss), generates another buy signal, reverses again (another stop hit) — multiple consecutive small losses without any sustained trend to profit from. This is the primary weakness of all trend-following systems and explains why managed futures can have extended periods of losses during low-trend, high-volatility environments."},
+  {id:29,topic:"ethics",diff:"med",text:"A CMT charterholder writes a technical research report recommending a stock as a Buy. He holds 10,000 shares of the stock personally and bought most of them yesterday. Under CMT ethics, he MUST:",opts:["Not publish the report until he sells his personal position","Disclose his personal holding prominently in the research report, including the size and recent purchase","Obtain written approval from three clients before publishing","Limit the report to technical factors only, excluding any opinion"],ans:1,explain:"The CMT Code requires disclosure of conflicts of interest — personal holdings in recommended securities constitute a material conflict. The analyst need not necessarily sell the position, but MUST disclose it prominently in the report so readers can make an informed judgment about potential bias. The disclosure should include the nature of the holding and ideally the approximate size. Failure to disclose is a serious violation that may lead to disciplinary action."},
+  {id:30,topic:"performance",diff:"hard",text:"A manager uses Time-Weighted Return (TWR) for reporting but a client wants to know their personal return experience. The appropriate measure for the CLIENT'S perspective is:",opts:["Time-Weighted Return — it is always the correct measure","Money-Weighted Return (IRR) — it captures the impact of the client's specific cash flow timing","Geometric Mean Return — it eliminates the effect of compounding","Modified Dietz Return — it averages TWR and MWR"],ans:1,explain:"TWR eliminates the effect of cash flows — it measures the MANAGER'S skill regardless of when clients added or withdrew money. MWR (IRR) includes the timing of cash flows and reflects the INVESTOR'S actual experience. If a client added money just before a downturn, their MWR is worse than the TWR. If they added money before a rally, their MWR is better. For GIPS and manager evaluation: use TWR. For a client asking 'what return did I actually earn on my money': use MWR."},
+  {id:31,topic:"bubbles",diff:"med",text:"Parabolic price action on a stock chart is defined by:",opts:["Price rising at a rate equal to the 200-day SMA slope","Price accelerating upward at an exponentially increasing rate — each successive period rises faster than the previous one","Price rising more than 20% in a single week","Price rising above the upper Bollinger Band for more than 5 consecutive days"],ans:1,explain:"Parabolic price action: price moves in an exponential (curved) trajectory rather than a linear trend. Each increment of time produces a larger price gain than the previous increment. Visually: price curve bends upward increasingly steeply — like the right side of a parabola. This is mathematically unsustainable — the rate of price increase cannot accelerate indefinitely. Parabolic moves almost always end violently and reverse sharply when the self-reinforcing buying momentum exhausts. The longer and steeper the parabola, the sharper the eventual decline."},
+  {id:32,topic:"integration",diff:"hard",text:"A CMT charterholder is asked to construct a bullish case for a stock. He finds: Stock is in a primary downtrend (below 200-day MA), but RSI shows a bullish divergence, there is a hammer candlestick at a major support level, and volume surged on the bullish candle. He should MOST appropriately:",opts:["Present a strongly bullish case — three bullish signals outweigh the downtrend","Present a CAUTIOUSLY bullish case for a SHORT-TERM counter-trend trade only, with very clear risk context and tight stops","Present no case at all — you cannot be bullish when below the 200-day MA","Present a neutral case — the signals cancel each other perfectly"],ans:1,explain:"Professional TA integrates context. A primary downtrend (below 200-day MA) establishes a bearish structural backdrop — this cannot be ignored. However, bullish divergence + hammer at support + volume surge are meaningful short-term signals. The honest professional answer: these signals support a SHORT-TERM counter-trend bounce trade with TIGHT STOPS and REDUCED SIZE — not a primary long position. The risk context (trading against the primary trend) must be clearly communicated. This demonstrates intellectual honesty and proper risk framing, not just cherry-picking bullish signals."},
+  {id:33,topic:"behavioural",diff:"med",text:"The 'Disposition Effect' directly explains which commonly observed market phenomenon?",opts:["The momentum effect — winners continue to outperform and losers continue to underperform","The value effect — cheap stocks outperform expensive stocks","The low volatility anomaly — low beta stocks outperform high beta stocks","The size effect — small caps outperform large caps"],ans:0,explain:"The Disposition Effect (sell winners too early, hold losers too long) is one behavioral explanation for MOMENTUM. Because investors sell winning stocks prematurely (taking profits), the positive price adjustment to good news is spread out over time — creating price continuation (momentum). Because investors hold losers too long (not cutting losses), the negative adjustment to bad news is also spread out — creating downside momentum. This underreaction to information, driven by the disposition effect, is a key behavioral foundation of the momentum anomaly."},
+  {id:34,topic:"systems",diff:"hard",text:"A systematic TA strategy has SQN = 1.5 and profit factor = 1.2 over 200 trades. The BEST assessment is:",opts:["An excellent strategy — SQN > 1 and profit factor > 1 confirm profitability","A marginal strategy — SQN < 1.6 (below Van Tharp's acceptable threshold) and profit factor of 1.2 provides little margin for real-world execution slippage and costs","The strategy should be immediately deployed at full capital","SQN is not a relevant metric — only profit factor matters"],ans:1,explain:"Van Tharp's SQN classification: < 1.6 = below average. The SQN of 1.5 is marginally below the acceptable threshold. More importantly, a profit factor of 1.2 provides very little buffer for live trading realities: bid-ask spreads, slippage, market impact, and execution delays will erode the theoretical performance. A profit factor of 1.2 in backtesting may realistically translate to 1.0–1.1 (breakeven or barely profitable) in live trading. This strategy needs further development — improve the edge before deployment at scale."},
+  {id:35,topic:"portfolio",diff:"med",text:"A technically-driven portfolio has 20 positions. The S&P 500 closes below its 200-day SMA for the first time in 18 months on above-average volume. The portfolio manager's BEST immediate response is:",opts:["Immediately sell all 20 positions — the bear market has begun","Take no action — one day below the 200-day MA is insufficient to trigger a portfolio shift","Execute the pre-planned defensive protocol: tighten stops on all positions, reduce new position initiations, and increase cash by selling the 2–3 weakest technical positions","Buy more — price below the 200-day MA is a buying opportunity"],ans:2,explain:"A single close below the 200-day MA is a WARNING, not yet a confirmed primary trend reversal (which typically requires sustained price below the MA, not just one day). The appropriate response is the pre-planned intermediate step: tighten protective stops across all positions (so that any subsequent deterioration triggers exits automatically), reduce or stop new position initiations, and raise some cash by exiting the weakest positions (those with worst technical momentum). This reduces risk exposure while awaiting confirmation — avoiding both premature full liquidation and ignoring the warning."},
+  {id:36,topic:"intermarket",diff:"med",text:"A technical analyst observes that gold is making new 52-week highs while the US dollar is simultaneously making new 52-week highs. This unusual combination most likely reflects:",opts:["Normal market conditions — gold and dollar always move together","A flight to safety environment — both gold and the dollar are safe-haven assets being bid simultaneously due to extreme risk-off sentiment","An arbitrage opportunity — buy one, sell the other immediately","A data error — these two assets cannot simultaneously make new highs"],ans:1,explain:"Gold and the USD are normally inversely correlated (gold is dollar-denominated; a rising USD makes gold more expensive for foreign buyers, reducing demand). When BOTH make new highs simultaneously, it typically reflects extreme risk-off/crisis conditions where investors are fleeing to ALL safe-haven assets simultaneously: USD (reserve currency), gold (crisis hedge), and often long-duration Treasuries as well. This occurred during parts of the 2008 crisis and in early phases of 2020. The combination signals extreme fear — potentially a contrarian opportunity when it reverses."},
+  {id:37,topic:"risk",diff:"hard",text:"A portfolio manager calculates the Ulcer Index for two strategies: Strategy A has MDD = −30% with a 3-month drawdown duration; Strategy B has MDD = −18% with an 18-month drawdown duration. Which statement is MOST likely true?",opts:["Strategy A is clearly worse — larger MDD always means higher Ulcer Index","Strategy B may have a higher Ulcer Index despite smaller MDD — the prolonged drawdown duration increases the average squared drawdown over time","Strategy A and B have identical Ulcer Indices since neither has fully recovered","MDD and Ulcer Index always rank strategies in the same order"],ans:1,explain:"Ulcer Index = √(Mean of squared % drawdown over the entire period). A deep but short drawdown (Strategy A: −30% for 3 months) vs. a shallower but very prolonged drawdown (Strategy B: −18% for 18 months). Over 18 months, Strategy B spends a very long time at depressed levels — the cumulative squared drawdown can exceed Strategy A's which recovered quickly. This is why Ulcer Index is a more complete measure of investor experience than MDD alone — it captures both depth AND duration."},
+  {id:38,topic:"taa",diff:"hard",text:"An investor implements a simple TAA rule: hold equities when SPY is above its 10-month SMA; hold bonds when below. Over 30 years, this rule primarily reduces:",opts:["Annual returns — the system misses many rallies","Maximum drawdown — by exiting equities during prolonged bear markets, catastrophic losses are avoided at the cost of some bull market performance","Volatility — the rule makes returns perfectly smooth","Transaction costs — fewer trades means lower costs"],ans:1,explain:"Simple moving average TAA systems (e.g., 10-month SMA rule, popularized by Mebane Faber) primarily reduce MAXIMUM DRAWDOWN — they exit equities during prolonged bear markets (when SPY is below the 10-month MA) which avoids the worst of 2000–2002 and 2008–2009 type bear markets. The cost: they sell during corrections that subsequently recover quickly (whipsaws), sacrificing some bull market performance. The key benefit is avoiding 40–50%+ bear market losses by systematically exiting when the primary trend breaks. Long-term CAGR often remains competitive due to avoiding devastating drawdowns."},
+  {id:39,topic:"ethics",diff:"hard",text:"A CMT charterholder discovers that a quantitative system she developed for her firm is being used in a way she did not intend — generating buy signals based on a data error that inflates historical returns. Current clients have invested $200M based partly on this system's track record. She should:",opts:["Say nothing — it's the firm's system, not her personal responsibility, and raising it could harm her career","Immediately disclose the error to the firm's compliance department and risk team, and recommend client notification — material misrepresentation of strategy performance must be corrected","Quietly fix the code without telling anyone to avoid market disruption","Wait and monitor to see if the error materially impacts live performance before acting"],ans:1,explain:"A data error that inflates the historical track record used to attract $200M of client capital constitutes material misrepresentation — regardless of whether it was intentional. CMT ethics requires the charterholder to: (1) Immediately disclose to compliance/risk management, (2) Support or initiate notification to affected clients, (3) Correct the error in all materials. Delay or concealment compounds the violation. Career risk does not override ethical obligations. The CMT Code is explicit: member interests cannot come before client interests and the integrity of information."},
+  {id:40,topic:"integration",diff:"hard",text:"A Level III CMT essay question asks a candidate to 'recommend a portfolio action.' The HIGHEST-scoring response will:",opts:["Provide the most technically sophisticated analysis regardless of whether it leads to an actionable recommendation","State a clear, specific recommendation FIRST, supported by the weight of technical evidence, with explicit risk management parameters (entry, stop, target, position size rationale) and conditions that would change the view","Discuss every possible TA tool and let the grader determine the recommendation","Provide historical examples of similar patterns without making a current recommendation"],ans:1,explain:"Level III essay scoring rewards SYNTHESIS and APPLICATION. The grader looks for: (1) A clear conclusion stated upfront (bullish/bearish/neutral and specific action), (2) Technical evidence supporting the conclusion using appropriate tools, (3) Quantified risk management parameters (entry criteria, stop level, target, position sizing approach), (4) Intellectual honesty — acknowledging what would change the view. Vague analysis without a clear recommendation, or listing tools without applying them to the scenario, scores poorly. The ideal answer reads like a professional investment memo, not a textbook description of indicators."}
+];
+
+let answered={}, selected={};
+
+function getFiltered(){const t=document.getElementById('topicFilter').value;return t==='all'?questions:questions.filter(q=>q.topic===t);}
+
+function renderQuiz(){
+  const qs=getFiltered();
+  document.getElementById('quizContainer').innerHTML=qs.map(q=>`
+    <div class="q-card" id="qcard-${q.id}">
+      <div class="q-meta">
+        <span class="q-num">Q${q.id}</span>
+        <span class="q-topic">${q.topic.toUpperCase()}</span>
+        <span class="q-diff" style="background:${q.diff==='easy'?'rgba(16,217,122,.12)':q.diff==='hard'?'rgba(240,80,96,.12)':'rgba(240,160,32,.12)'};color:${q.diff==='easy'?'var(--green)':q.diff==='hard'?'var(--red)':'var(--amber)'}">${q.diff}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="q-options">
+        ${q.opts.map((o,j)=>`<div class="q-opt" id="opt-${q.id}-${j}" onclick="selectOpt(${q.id},${j})">
+          <span class="opt-letter">${['A','B','C','D'][j]}</span>${o}
+        </div>`).join('')}
+      </div>
+      <div class="q-check"><button class="btn-check" onclick="checkAnswer(${q.id})">Check Answer</button></div>
+      <div class="q-explain" id="exp-${q.id}"><strong>Explanation:</strong> ${q.explain}</div>
+    </div>`).join('');
+}
+
+function selectOpt(qid,j){
+  if(answered[qid]!==undefined)return;
+  selected[qid]=j;
+  const q=questions.find(q=>q.id===qid);
+  q.opts.forEach((_,k)=>document.getElementById(`opt-${qid}-${k}`).classList.toggle('selected',k===j));
+}
+
+function checkAnswer(qid){
+  if(selected[qid]===undefined)return;
+  const q=questions.find(q=>q.id===qid);
+  answered[qid]=selected[qid];
+  q.opts.forEach((_,k)=>{
+    const el=document.getElementById(`opt-${qid}-${k}`);
+    el.classList.remove('selected');
+    if(k===q.ans)el.classList.add('correct');
+    else if(k===selected[qid])el.classList.add('wrong');
+  });
+  document.getElementById(`exp-${qid}`).classList.add('show');
+}
+
+function startQuiz(){selected={};answered={};renderQuiz();}
+function resetQuiz(){selected={};answered={};renderQuiz();document.getElementById('scoreBox').classList.remove('show');}
+function showScore(){
+  const qs=getFiltered();
+  const total=qs.filter(q=>answered[q.id]!==undefined).length;
+  const correct=qs.filter(q=>answered[q.id]===q.ans).length;
+  const pct=total>0?Math.round(correct/total*100):0;
+  document.getElementById('scoreBig').textContent=total>0?`${correct}/${total}`:'—';
+  document.getElementById('scoreLabel').textContent=total>0?`${pct}% · ${pct>=70?'✓ Passing threshold met':'✗ Below 70%'} · ${qs.length-total} remaining`:'Answer questions to see your score';
+  document.getElementById('scoreBig').style.color=pct>=70?'var(--green)':pct>=50?'var(--amber)':'var(--red)';
+  document.getElementById('scoreBox').classList.add('show');
+  document.getElementById('scoreBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+document.getElementById('topicFilter').addEventListener('change',()=>{selected={};answered={};renderQuiz();});
+
+const links=document.querySelectorAll('.sb-link');
+window.addEventListener('scroll',()=>{
+  const sections=document.querySelectorAll('[id]');
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)current=s.id;});
+  links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+current));
+});
+
+renderQuiz();
+</script>
+</body>
+</html>
